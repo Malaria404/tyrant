@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>𝑫𝒆𝒗𝒊𝒍 𝑭𝒂𝒎 | 주제 & 1등 발표</title>
+  <style>
+    :root {
+      --bg: #07070b;
+      --card: #12121a;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f5f5f7;
+      --muted: #9ca3af;
+      --accent: #e11d48;
+      --gold: #fbbf24;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #1d0c24 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 14px 60px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .nav-link {
+      color: #e5e7eb;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+    .admin-btn {
+      background: rgba(225, 29, 72, 0.14);
+      color: #fb7185;
+      border: 1px solid rgba(225, 29, 72, 0.55);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .admin-btn.active { background: var(--accent); color: #fff; }
+    .hero {
+      text-align: center;
+      padding: 28px 16px 22px;
+      border-radius: 20px;
+      background: radial-gradient(circle at center, rgba(225, 29, 72, 0.22), rgba(168, 85, 247, 0.08) 55%, transparent 80%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 16px;
+    }
+    .hero h1 { margin: 0; font-size: clamp(24px, 5vw, 34px); letter-spacing: 1.5px; }
+    .hero p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+
+    /* 1등 배너 */
+    .winner-banner {
+      display: none;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(225, 29, 72, 0.18));
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 22px 18px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 0 32px rgba(251, 191, 36, 0.22);
+    }
+    .winner-banner.show { display: block; }
+    .winner-badge { color: var(--gold); font-size: 13px; font-weight: 800; letter-spacing: 2px; }
+    .winner-name { font-size: 28px; font-weight: 900; margin: 8px 0 6px; color: #fff; }
+    .winner-text { font-size: 15px; color: #fde68a; margin: 0; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .topic-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #c084fc;
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    .topic-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 12px;
+      line-height: 1.4;
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    input, textarea {
+      width: 100%;
+      background: #1a1b26;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--purple); }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn.sub { background: #26293b; border: 1px solid rgba(255, 255, 255, 0.14); }
+    .btn.gold { background: var(--gold); color: #111; }
+    .btn.small { padding: 6px 10px; font-size: 12px; }
+
+    .comment {
+      background: #181924;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .comment.is-winner {
+      border-color: var(--gold);
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.14), #181924);
+    }
+    .comment-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .nick { font-weight: 800; font-size: 14px; }
+    .body { font-size: 14px; color: #e5e7eb; white-space: pre-wrap; line-height: 1.45; }
+    .admin-panel { display: none; }
+    .admin-panel.show { display: block; }
+    .status { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="nav-link" href="./index.html">← 등급표로</a>
+      <button class="admin-btn" id="adminBtn">管 관리자</button>
+    </div>
+
+    <div class="hero">
+      <h1>𝑫𝒆𝒗𝒊𝒍 𝑭𝒂𝒎</h1>
+      <p>오늘의 주제 질문 · 댓글 참여 · 1등 발표</p>
+    </div>
+
+    <!-- 1등 발표 배너 -->
+    <div class="winner-banner" id="winnerBanner">
+      <div class="winner-badge">👑 TODAY'S 1ST PLACE 👑</div>
+      <div class="winner-name" id="winnerName">-</div>
+      <p class="winner-text" id="winnerText"></p>
+    </div>
+
+    <!-- 관리자 전용: 질문 올리기 -->
+    <div class="card admin-panel" id="adminPanel">
+      <div class="topic-label">관리자 전용</div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <input id="topicInput" type="text" placeholder="새 주제 질문을 입력하세요 (예: 데빌팸 최강자는?)" />
+        <div class="row">
+          <button class="btn" id="saveTopicBtn">주제 올리기/변경</button>
+          <button class="btn sub" id="clearWinnerBtn">1등 해제</button>
+          <button class="btn sub" id="clearCommentsBtn">댓글 전체 삭제</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 현재 주제 -->
+    <div class="card">
+      <div class="topic-label">현재 주제</div>
+      <div class="topic-title" id="topicTitle">불러오는 중...</div>
+    </div>
+
+    <!-- 댓글 작성 -->
+    <div class="card">
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <input id="nickInput" type="text" maxlength="20" placeholder="닉네임" />
+        <textarea id="commentInput" rows="3" maxlength="300" placeholder="답변을 입력하세요"></textarea>
+        <button class="btn" id="submitBtn">댓글 등록</button>
+      </div>
+    </div>
+
+    <!-- 댓글 목록 -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>답변 목록</strong>
+        <span id="commentCount" style="font-size:12px; color:#9ca3af;">0개</span>
+      </div>
+      <div id="commentList"></div>
+      <div class="status" id="statusMsg">실시간 연결 중...</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getFirestore, doc, setDoc, onSnapshot,
+      collection, addDoc, deleteDoc, getDocs,
+      query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const ADMIN_PIN = "1234"; // 원하는 관리자 비밀번호로 바꾸세요!
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAlG7E0OOH0gRfTHG7-JrCShAG-dqoRrsA",
+      authDomain: "devil-fam.firebaseapp.com",
+      projectId: "devil-fam",
+      storageBucket: "devil-fam.firebasestorage.app",
+      messagingSenderId: "499711794077",
+      appId: "1:499711794077:web:cefbe0419d79bc0b35ed74",
+      measurementId: "G-B4YW53M40G"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const stateRef = doc(db, "devilfam", "current");
+    const commentsRef = collection(db, "comments");
+
+    let isAdmin = false;
+    let currentWinnerId = null;
+
+    const adminBtn = document.getElementById("adminBtn");
+    const adminPanel = document.getElementById("adminPanel");
+    const topicTitle = document.getElementById("topicTitle");
+    const winnerBanner = document.getElementById("winnerBanner");
+    const winnerName = document.getElementById("winnerName");
+    const winnerText = document.getElementById("winnerText");
+    const commentList = document.getElementById("commentList");
+    const commentCount = document.getElementById("commentCount");
+    const statusMsg = document.getElementById("statusMsg");
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // 현재 주제 & 1등 실시간 구독
+    onSnapshot(stateRef, (snap) => {
+      if (!snap.exists()) {
+        topicTitle.textContent = "아직 등록된 주제가 없어요. 관리자가 주제를 올려주세요!";
+        winnerBanner.classList.remove("show");
+        currentWinnerId = null;
+        return;
+      }
+      const d = snap.data();
+      topicTitle.textContent = d.topic || "아직 등록된 주제가 없어요.";
+      currentWinnerId = d.winnerId || null;
+
+      if (d.winnerNick) {
+        winnerName.textContent = d.winnerNick;
+        winnerText.textContent = d.winnerText || "";
+        winnerBanner.classList.add("show");
+      } else {
+        winnerBanner.classList.remove("show");
+      }
+      statusMsg.textContent = "실시간 연결됨";
+    }, (err) => {
+      statusMsg.textContent = "Firestore가 아직 안 켜졌거나 규칙 오류예요. (" + err.code + ")";
+    });
+
+    // 댓글 실시간 구독
+    const q = query(commentsRef, orderBy("createdAt", "desc"));
+    let latestComments = [];
+
+    function renderComments() {
+      commentCount.textContent = `${latestComments.length}개`;
+      if (latestComments.length === 0) {
+        commentList.innerHTML = `<div style="color:#9ca3af; font-size:13px; padding:14px 0; text-align:center;">첫 번째 답변을 달아보세요!</div>`;
+        return;
+      }
+      commentList.innerHTML = latestComments.map((c) => `
+        <div class="comment ${c.id === currentWinnerId ? "is-winner" : ""}">
+          <div class="comment-head">
+            <span class="nick">${c.id === currentWinnerId ? "👑 " : ""}${esc(c.nick)}</span>
+            ${isAdmin ? `
+              <div style="display:flex; gap:6px;">
+                <button class="btn gold small" onclick="pickWinner('${c.id}')">1등 선정</button>
+                <button class="btn sub small" onclick="removeComment('${c.id}')">삭제</button>
+              </div>
+            ` : ""}
+          </div>
+          <div class="body">${esc(c.text)}</div>
+        </div>
+      `).join("");
+    }
+
+    onSnapshot(q, (snap) => {
+      latestComments = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      renderComments();
+    });
+
+    // 댓글 등록
+    document.getElementById("submitBtn").addEventListener("click", async () => {
+      const nick = document.getElementById("nickInput").value.trim();
+      const text = document.getElementById("commentInput").value.trim();
+      if (!nick || !text) {
+        alert("닉네임과 답변을 모두 입력해 주세요.");
+        return;
+      }
+      await addDoc(commentsRef, {
+        nick,
+        text,
+        createdAt: serverTimestamp()
+      });
+      document.getElementById("commentInput").value = "";
+    });
+
+    // 관리자 토글
+    adminBtn.addEventListener("click", () => {
+      if (isAdmin) {
+        isAdmin = false;
+        adminBtn.classList.remove("active");
+        adminBtn.textContent = "管 관리자";
+        adminPanel.classList.remove("show");
+        renderComments();
+        return;
+      }
+      const pin = prompt("관리자 PIN 입력");
+      if (pin === ADMIN_PIN) {
+        isAdmin = true;
+        adminBtn.classList.add("active");
+        adminBtn.textContent = "管 관리자 모드";
+        adminPanel.classList.add("show");
+        renderComments();
+      } else if (pin !== null) {
+        alert("비밀번호가 틀렸어요.");
+      }
+    });
+
+    // 주제 올리기
+    document.getElementById("saveTopicBtn").addEventListener("click", async () => {
+      const topic = document.getElementById("topicInput").value.trim();
+      if (!topic) return alert("주제를 입력해 주세요.");
+      await setDoc(stateRef, { topic }, { merge: true });
+      document.getElementById("topicInput").value = "";
+      alert("주제가 등록됐어요!");
+    });
+
+    // 1등 선정
+    window.pickWinner = async (id) => {
+      const target = latestComments.find(c => c.id === id);
+      if (!target) return;
+      await setDoc(stateRef, {
+        winnerId: target.id,
+        winnerNick: target.nick,
+        winnerText: target.text
+      }, { merge: true });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    // 1등 해제
+    document.getElementById("clearWinnerBtn").addEventListener("click", async () => {
+      await setDoc(stateRef, { winnerId: "", winnerNick: "", winnerText: "" }, { merge: true });
+    });
+
+    // 댓글 개별 삭제
+    window.removeComment = async (id) => {
+      if (!confirm("이 댓글을 삭제할까요?")) return;
+      await deleteDoc(doc(db, "comments", id));
+    };
+
+    // 댓글 전체 삭제
+    document.getElementById("clearCommentsBtn").addEventListener("click", async () => {
+      if (!confirm("모든 댓글을 삭제할까요?")) return;
+      const snap = await getDocs(commentsRef);
+      await Promise.all(snap.docs.map(d => deleteDoc(d.ref)));
+    });
+  </script>
+</body>
+</html>
