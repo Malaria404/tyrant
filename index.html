@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>𝑫𝒆𝒗𝒊𝒍 𝑭𝒂𝒎 | 등급표</title>
+  <style>
+    :root {
+      --bg: #07070b;
+      --card: #12121a;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text: #f5f5f7;
+      --muted: #9ca3af;
+      --accent: #e11d48;
+      --gold: #fbbf24;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #1a0b1e 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 14px 60px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .admin-btn {
+      background: rgba(225, 29, 72, 0.12);
+      color: #fb7185;
+      border: 1px solid rgba(225, 29, 72, 0.55);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .admin-btn.active {
+      background: #e11d48;
+      color: #fff;
+    }
+    .hero {
+      text-align: center;
+      padding: 36px 16px 28px;
+      border-radius: 20px;
+      background: radial-gradient(circle at center, rgba(225, 29, 72, 0.25), rgba(168, 85, 247, 0.08) 55%, transparent 80%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-bottom: 8px;
+      opacity: 0.9;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(28px, 6vw, 42px);
+      letter-spacing: 2px;
+      text-shadow: 0 0 24px rgba(225, 29, 72, 0.55);
+    }
+    .hero p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    .card.special {
+      border-color: rgba(251, 191, 36, 0.38);
+      background: linear-gradient(145deg, #1b1610 0%, #12121a 60%);
+    }
+    .card.domain {
+      border-color: rgba(168, 85, 247, 0.45);
+      background: linear-gradient(145deg, #191026 0%, #12121a 60%);
+    }
+    .card.blade {
+      border-color: rgba(225, 29, 72, 0.35);
+      background: linear-gradient(145deg, #1f1016 0%, #12121a 60%);
+    }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .tier-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .tier-sub {
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 3px;
+    }
+    .count {
+      font-size: 12px;
+      color: #e5e7eb;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .members {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      background: #1c1d29;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      line-height: 1.3;
+    }
+    .chip.empty {
+      color: #fca5a5;
+      border-style: dashed;
+      border-color: rgba(248, 113, 113, 0.45);
+      background: rgba(248, 113, 113, 0.06);
+    }
+    .chip.crown {
+      color: var(--gold);
+      border-color: rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.08);
+      font-weight: 700;
+    }
+    .admin-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .admin-bar button {
+      background: #232535;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .reset-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <button class="reset-btn" id="resetBtn" style="display:none;">초기화</button>
+      <button class="admin-btn" id="adminBtn">管 관리자</button>
+    </div>
+
+    <div class="hero">
+      <div class="hero-badge">DEVIL FAM TIER LIST</div>
+      <h1>𝑫𝒆𝒗𝒊𝒍 𝑭𝒂𝒎</h1>
+      <p>데빌팸 공식 등급표</p>
+    </div>
+
+    <div id="app"></div>
+  </div>
+
+  <script>
+    const ADMIN_PIN = "1234"; // 원하는 비밀번호로 변경 가능
+    const STORAGE_KEY = "devil_fam_tier_v1";
+
+    const defaultData = [
+      {
+        rank: "Dv.???",
+        name: "『 Hard Named 』 · 측정불가",
+        style: "special",
+        members: [
+          { text: "👑 제노 Dv.??? 👑", type: "crown" },
+          { text: "👑 악연 Dv.??? 👑", type: "crown" },
+          { text: "👑 수혁 Dv.??? 👑", type: "crown" }
+        ]
+      },
+      {
+        rank: "Dv.界",
+        name: "『 영 역 전 개 』",
+        style: "domain",
+        members: [
+          { text: "공석 | ✨요로즈 - 「삼중질풍」", type: "empty" },
+          { text: "공석 | 🌌고죠 사토루 - 「무량공처」", type: "empty" },
+          { text: "공석 | ☠️료멘 스쿠나 - 「복마어주자」", type: "empty" }
+        ]
+      },
+      {
+        rank: "Dv.二",
+        name: "『 Named 』",
+        style: "special",
+        members: [
+          { text: "공석 | ✨창조신", type: "empty" },
+          { text: "공석 | ☠️파괴신", type: "empty" }
+        ]
+      },
+      {
+        rank: "Dv.三",
+        name: "천사 · 심판",
+        style: "",
+        members: [
+          { text: "공석 | ✨대천사", type: "empty" },
+          { text: "공석 | ☠️타락천사", type: "empty" },
+          { text: "공석 | ⚖️심판자", type: "empty" }
+        ]
+      },
+      {
+        rank: "Dv.四",
+        name: "『 Xeno Blade 』",
+        style: "blade",
+        members: [
+          { text: "공석 | ✨빛의 검", type: "empty" },
+          { text: "공석 | ☠️파괴의 검", type: "empty" },
+          { text: "공석 | ⚖️심판의 검", type: "empty" },
+          { text: "공석 | 😈지배의 검", type: "empty" }
+        ]
+      },
+      {
+        rank: "Dv.天",
+        name: "상위 등급",
+        style: "",
+        members: [{ text: "공석", type: "empty" }]
+      },
+      {
+        rank: "Dv.十",
+        name: "상위 등급",
+        style: "",
+        members: [{ text: "공석", type: "empty" }]
+      },
+      {
+        rank: "Dv.五",
+        name: "상위 등급",
+        style: "",
+        members: [{ text: "공석", type: "empty" }]
+      },
+      { rank: "Dv.5", name: "일반 등급", style: "", members: [{ text: "공석", type: "empty" }] },
+      { rank: "Dv.4", name: "일반 등급", style: "", members: [{ text: "공석", type: "empty" }] },
+      { rank: "Dv.3", name: "일반 등급", style: "", members: [{ text: "공석", type: "empty" }] },
+      { rank: "Dv.2", name: "일반 등급", style: "", members: [{ text: "공석", type: "empty" }] },
+      { rank: "Dv.1", name: "일반 등급", style: "", members: [{ text: "공석", type: "empty" }] }
+    ];
+
+    let isAdmin = false;
+    let data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || defaultData;
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      render();
+    }
+
+    function render() {
+      const app = document.getElementById("app");
+      document.getElementById("resetBtn").style.display = isAdmin ? "inline-block" : "none";
+      const adminBtn = document.getElementById("adminBtn");
+      adminBtn.classList.toggle("active", isAdmin);
+      adminBtn.textContent = isAdmin ? "管 편집중 (종료)" : "管 관리자";
+
+      app.innerHTML = data.map((tier, ti) => `
+        <section class="card ${tier.style || ""}">
+          <div class="head">
+            <div>
+              <div class="tier-title">${tier.rank}</div>
+              <div class="tier-sub">${tier.name}</div>
+            </div>
+            <span class="count">${tier.members.length}슬롯</span>
+          </div>
+          <div class="members">
+            ${tier.members.map((m, mi) => `
+              <span class="chip ${m.type || ""}" style="${isAdmin ? "cursor:pointer;" : ""}" onclick="onChipClick(${ti}, ${mi})">${m.text}</span>
+            `).join("")}
+          </div>
+          ${isAdmin ? `
+            <div class="admin-bar">
+              <button onclick="addMember(${ti})">+ 멤버/슬롯 추가</button>
+              <button onclick="editDesc(${ti})">설명 수정</button>
+            </div>
+          ` : ""}
+        </section>
+      `).join("");
+    }
+
+    window.addMember = (ti) => {
+      const text = prompt("추가할 닉네임 또는 슬롯 내용");
+      if (!text || !text.trim()) return;
+      const isEmpty = text.includes("공석");
+      data[ti].members.push({ text: text.trim(), type: isEmpty ? "empty" : "" });
+      save();
+    };
+
+    window.editDesc = (ti) => {
+      const desc = prompt("새 등급 설명", data[ti].name);
+      if (desc === null) return;
+      data[ti].name = desc;
+      save();
+    };
+
+    window.onChipClick = (ti, mi) => {
+      if (!isAdmin) return;
+      const cur = data[ti].members[mi];
+      const input = prompt("수정할 내용 입력 (삭제하려면 del 입력)", cur.text);
+      if (input === null) return;
+      if (input.trim() === "del") {
+        data[ti].members.splice(mi, 1);
+      } else if (input.trim()) {
+        data[ti].members[mi] = {
+          text: input.trim(),
+          type: input.includes("공석") ? "empty" : (input.includes("👑") ? "crown" : "")
+        };
+      }
+      save();
+    };
+
+    document.getElementById("adminBtn").addEventListener("click", () => {
+      if (isAdmin) {
+        isAdmin = false;
+        render();
+        return;
+      }
+      const pin = prompt("관리자 PIN 입력");
+      if (pin === ADMIN_PIN) {
+        isAdmin = true;
+        render();
+      } else if (pin !== null) {
+        alert("비밀번호가 틀렸어요.");
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (confirm("저장된 수정 내용을 기본값으로 되돌릴까요?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        data = JSON.parse(JSON.stringify(defaultData));
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
