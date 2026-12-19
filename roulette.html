@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>데빌팸 | 크레딧 룰렛</title>
+  <style>
+    :root {
+      --bg: #07070b;
+      --card: #12121a;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f5f5f7;
+      --muted: #9ca3af;
+      --accent: #e11d48;
+      --gold: #fbbf24;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #280a16 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 14px 60px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .nav-link {
+      color: #e5e7eb;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+    .admin-btn {
+      background: rgba(225, 29, 72, 0.16);
+      color: #fda4af;
+      border: 1px solid rgba(225, 29, 72, 0.55);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .admin-btn.active { background: var(--accent); color: #fff; }
+    .hero {
+      text-align: center;
+      padding: 22px 16px;
+      border-radius: 20px;
+      background: radial-gradient(circle at center, rgba(225, 29, 72, 0.22), transparent 75%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      margin-bottom: 14px;
+    }
+    .hero h1 { margin: 0; font-size: clamp(24px, 5vw, 32px); letter-spacing: 1px; }
+    .hero p { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    input {
+      flex: 1;
+      min-width: 130px;
+      background: #1b1b26;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus { border-color: var(--accent); }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn.sub { background: #262635; color: #fff; border: 1px solid rgba(255, 255, 255, 0.14); }
+    .btn.gold { background: var(--gold); color: #111; }
+    .btn.small { padding: 5px 9px; font-size: 12px; }
+
+    .wheel-wrap {
+      position: relative;
+      width: 310px;
+      height: 310px;
+      margin: 14px auto;
+    }
+    .pointer {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 26px solid var(--gold);
+      filter: drop-shadow(0 0 8px rgba(251,191,36,0.7));
+      z-index: 10;
+    }
+    canvas#wheel {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 30px rgba(225, 29, 72, 0.28);
+      transition: transform 4.5s cubic-bezier(0.12, 0.8, 0.15, 1);
+    }
+    .result-box {
+      text-align: center;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #1a1a25;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      min-height: 54px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .credit-badge {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-top: 8px;
+    }
+    .prob-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .prob-item {
+      background: #181822;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .log-item {
+      font-size: 13px;
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .tag-done {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.12);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+    .tag-wait {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.12);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+    .notice {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0;
+    }
+    .admin-panel { display: none; }
+    .admin-panel.show { display: block; }
+    .status { font-size: 12px; color: var(--muted); text-align: center; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="nav-link" href="./index.html">← 등급표로</a>
+      <button class="admin-btn" id="adminBtn">管 관리자</button>
+    </div>
+
+    <div class="hero">
+      <h1>데빌팸 크레딧 룰렛</h1>
+      <p>
+        1회 비용: <strong style="color:#fbbf24;">1,000 크레딧</strong> · 충전 기준: <strong>0.4 (4,000원) = 1,000 크레딧</strong><br />
+        모든 결과는 실시간 기록됩니다
+      </p>
+    </div>
+
+    <!-- 관리자 전용: 크레딧 지급/차감 -->
+    <div class="card admin-panel" id="adminPanel">
+      <div style="font-size:12px; font-weight:800; color:#fda4af; margin-bottom:8px;">관리자 전용 · 크레딧 충전/차감</div>
+      <div class="row" style="margin-bottom:8px;">
+        <input id="adminCode" type="text" placeholder="유저 고유코드 (예: devil123)" />
+        <input id="adminAmount" type="number" placeholder="크레딧 (차감은 -1000)" />
+        <button class="btn" id="giveCreditBtn">반영</button>
+      </div>
+      <div class="row">
+        <button class="btn sub small" data-preset="1000">+1,000 (0.4 / 4천원)</button>
+        <button class="btn sub small" data-preset="2000">+2,000 (0.8 / 8천원)</button>
+        <button class="btn sub small" data-preset="5000">+5,000 (2.0 / 2만원)</button>
+        <button class="btn sub small" data-preset="-1000">-1,000</button>
+      </div>
+    </div>
+
+    <!-- 유저 고유코드 조회 -->
+    <div class="card">
+      <div class="row">
+        <input id="userCodeInput" type="text" placeholder="본인 고유코드 입력 (예: devil123)" />
+        <button class="btn sub" id="loadCreditBtn">내 크레딧 확인</button>
+      </div>
+      <div class="credit-badge" id="creditDisplay">보유 크레딧: 조회 전</div>
+    </div>
+
+    <!-- 룰렛 -->
+    <div class="card" style="text-align:center;">
+      <div class="wheel-wrap">
+        <div class="pointer"></div>
+        <canvas id="wheel" width="310" height="310"></canvas>
+      </div>
+      <button class="btn gold" id="spinBtn" style="width:100%; padding:13px; font-size:16px;" disabled>
+        🎰 룰렛 돌리기 (1,000 크레딧)
+      </button>
+      <div class="result-box" id="resultBox">고유코드를 조회한 뒤 돌려주세요!</div>
+    </div>
+
+    <!-- 확률표 -->
+    <div class="card">
+      <strong>당첨 확률표 (총 100%)</strong>
+      <div class="prob-grid" id="probGrid"></div>
+    </div>
+
+    <!-- 최근 당첨 기록 -->
+    <div class="card">
+      <strong>최근 룰렛 기록</strong>
+      <div id="logList" style="margin-top:8px;"></div>
+      <div class="status" id="statusMsg">실시간 연결 중...</div>
+    </div>
+
+    <!-- 운영 공지 -->
+    <div class="card">
+      <p class="notice">
+        · 충전된 크레딧은 현금 환불이 불가합니다.<br />
+        · 당첨 상품은 운영진 확인 후 순차 지급되며, 관리자 모드에서 지급 완료 여부를 체크합니다.<br />
+        · 고유코드는 타인과 공유하지 마세요.
+      </p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getFirestore, doc, setDoc, updateDoc, onSnapshot,
+      collection, addDoc, query, orderBy, limit,
+      serverTimestamp, increment
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const ADMIN_PIN = "No.1 D"; // 원하는 관리자 비밀번호로 바꾸세요!
+    const SPIN_COST = 1000;   // 1회 룰렛 비용
+
+    // 꽝이 가장 높고 희귀 등급으로 갈수록 낮아지는 확률표 (총 100%)
+    const ITEMS = [
+      { label: "꽝",        prob: 13.75, color: "#1f2937" },
+      { label: "꽝",        prob: 13.75, color: "#27272a" },
+      { label: "꽝",        prob: 13.75, color: "#1f2937" },
+      { label: "꽝",        prob: 13.75, color: "#27272a" },
+      { label: "제노특보",  prob: 28.0,  color: "#0284c7" },
+      { label: "제노제자",  prob: 12.0,  color: "#4f46e5" },
+      { label: "제노후계자",prob: 3.5,   color: "#9333ea" },
+      { label: "제노의 검", prob: 1.0,   color: "#e11d48" },
+      { label: "𝐃𝐯.界",    prob: 0.5,   color: "#d97706" }
+    ];
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAlG7E0OOH0gRfTHG7-JrCShAG-dqoRrsA",
+      authDomain: "devil-fam.firebaseapp.com",
+      projectId: "devil-fam",
+      storageBucket: "devil-fam.firebasestorage.app",
+      messagingSenderId: "499711794077",
+      appId: "1:499711794077:web:cefbe0419d79bc0b35ed74",
+      measurementId: "G-B4YW53M40G"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const logsRef = collection(db, "roulette_logs");
+
+    let isAdmin = false;
+    let currentCode = "";
+    let currentCredit = 0;
+    let currentDeg = 0;
+    let isSpinning = false;
+    let unsubUser = null;
+    let latestLogs = [];
+
+    document.getElementById("probGrid").innerHTML = [
+      { label: "꽝 (×4)", prob: "55%" },
+      { label: "제노특보", prob: "28%" },
+      { label: "제노제자", prob: "12%" },
+      { label: "제노후계자", prob: "3.5%" },
+      { label: "제노의 검", prob: "1%" },
+      { label: "𝐃𝐯.界", prob: "0.5%" }
+    ].map(p => `<div class="prob-item"><span>${p.label}</span><strong style="color:#fbbf24;">${p.prob}</strong></div>`).join("");
+
+    const canvas = document.getElementById("wheel");
+    const ctx = canvas.getContext("2d");
+    const num = ITEMS.length;
+    const arc = (2 * Math.PI) / num;
+    const radius = canvas.width / 2;
+
+    function drawWheel() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ITEMS.forEach((item, i) => {
+        const angle = i * arc - Math.PI / 2;
+        ctx.beginPath();
+        ctx.fillStyle = item.color;
+        ctx.moveTo(radius, radius);
+        ctx.arc(radius, radius, radius, angle, angle + arc);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.18)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(radius, radius);
+        ctx.rotate(angle + arc / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 13px sans-serif";
+        ctx.fillText(item.label, radius - 14, 5);
+        ctx.restore();
+      });
+    }
+    drawWheel();
+
+    function pickByProbability() {
+      const r = Math.random() * 100;
+      let acc = 0;
+      for (let i = 0; i < ITEMS.length; i++) {
+        acc += ITEMS[i].prob;
+        if (r <= acc) return i;
+      }
+      return ITEMS.length - 1;
+    }
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderLogs() {
+      const list = document.getElementById("logList");
+      if (latestLogs.length === 0) {
+        list.innerHTML = `<div style="color:#9ca3af; font-size:13px; text-align:center; padding:10px 0;">아직 기록이 없어요.</div>`;
+        return;
+      }
+      list.innerHTML = latestLogs.map(x => {
+        const isMiss = x.result === "꽝";
+        const badge = isMiss
+          ? ""
+          : (x.claimed ? `<span class="tag-done">지급완료</span>` : `<span class="tag-wait">미지급</span>`);
+        const adminBtnHtml = (isAdmin && !isMiss)
+          ? `<button class="btn sub small" onclick="toggleClaim('${x.id}', ${!x.claimed})">${x.claimed ? "취소" : "지급체크"}</button>`
+          : "";
+        return `
+          <div class="log-item">
+            <div>
+              <strong>${esc(x.code)}</strong> ·
+              <span style="color:${isMiss ? '#9ca3af' : '#fbbf24'}; font-weight:700;">${esc(x.result)}</span>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              ${badge}
+              ${adminBtnHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    const adminBtn = document.getElementById("adminBtn");
+    const adminPanel = document.getElementById("adminPanel");
+    adminBtn.addEventListener("click", () => {
+      if (isAdmin) {
+        isAdmin = false;
+        adminBtn.classList.remove("active");
+        adminBtn.textContent = "管 관리자";
+        adminPanel.classList.remove("show");
+        renderLogs();
+        return;
+      }
+      const pin = prompt("관리자 PIN 입력");
+      if (pin === ADMIN_PIN) {
+        isAdmin = true;
+        adminBtn.classList.add("active");
+        adminBtn.textContent = "管 관리자 모드";
+        adminPanel.classList.add("show");
+        renderLogs();
+      } else if (pin !== null) {
+        alert("비밀번호가 틀렸어요.");
+      }
+    });
+
+    document.querySelectorAll("[data-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("adminAmount").value = btn.dataset.preset;
+      });
+    });
+
+    document.getElementById("giveCreditBtn").addEventListener("click", async () => {
+      const code = document.getElementById("adminCode").value.trim();
+      const amount = Number(document.getElementById("adminAmount").value);
+      if (!code || !amount) return alert("고유코드와 크레딧 수량을 입력해 주세요.");
+      await setDoc(doc(db, "credits", code), {
+        amount: increment(amount),
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+      alert(`${code} 계정에 ${amount} 크레딧 반영 완료!`);
+      document.getElementById("adminAmount").value = "";
+    });
+
+    window.toggleClaim = async (id, nextState) => {
+      await updateDoc(doc(db, "roulette_logs", id), { claimed: nextState });
+    };
+
+    const creditDisplay = document.getElementById("creditDisplay");
+    const spinBtn = document.getElementById("spinBtn");
+    const resultBox = document.getElementById("resultBox");
+
+    document.getElementById("loadCreditBtn").addEventListener("click", () => {
+      const code = document.getElementById("userCodeInput").value.trim();
+      if (!code) return alert("고유코드를 입력해 주세요.");
+      currentCode = code;
+      if (unsubUser) unsubUser();
+
+      unsubUser = onSnapshot(doc(db, "credits", code), (snap) => {
+        currentCredit = snap.exists() ? (snap.data().amount || 0) : 0;
+        creditDisplay.textContent = `[${code}] 보유 크레딧: ${currentCredit.toLocaleString()}`;
+        spinBtn.disabled = isSpinning || currentCredit < SPIN_COST;
+        resultBox.textContent = currentCredit >= SPIN_COST
+          ? "준비 완료! 룰렛을 돌려보세요."
+          : `크레딧이 부족합니다. (최소 ${SPIN_COST.toLocaleString()} 필요)`;
+      });
+    });
+
+    spinBtn.addEventListener("click", async () => {
+      if (isSpinning || !currentCode || currentCredit < SPIN_COST) return;
+      isSpinning = true;
+      spinBtn.disabled = true;
+      resultBox.textContent = "돌아가는 중...";
+
+      await setDoc(doc(db, "credits", currentCode), { amount: increment(-SPIN_COST) }, { merge: true });
+
+      const winIdx = pickByProbability();
+      const winItem = ITEMS[winIdx];
+      const sliceDeg = 360 / num;
+      const targetAngle = 360 - (winIdx * sliceDeg + sliceDeg / 2);
+      currentDeg += 360 * 6 + ((targetAngle - (currentDeg % 360) + 360) % 360);
+      canvas.style.transform = `rotate(${currentDeg}deg)`;
+
+      setTimeout(async () => {
+        resultBox.innerHTML = winItem.label === "꽝"
+          ? `아쉽네요... <span style="color:#9ca3af;">꽝</span>입니다!`
+          : `🎉 축하합니다! <span style="color:#fbbf24;">${esc(winItem.label)}</span> 당첨!`;
+
+        await addDoc(logsRef, {
+          code: currentCode,
+          result: winItem.label,
+          claimed: false,
+          createdAt: serverTimestamp()
+        });
+        isSpinning = false;
+        spinBtn.disabled = currentCredit < SPIN_COST;
+      }, 4600);
+    });
+
+    const q = query(logsRef, orderBy("createdAt", "desc"), limit(20));
+    onSnapshot(q, (snap) => {
+      document.getElementById("statusMsg").textContent = "실시간 연결됨";
+      latestLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderLogs();
+    });
+  </script>
+</body>
+</html>
