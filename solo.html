@@ -30,19 +30,10 @@
     }
     .topbar {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
       gap: 8px;
       margin-bottom: 12px;
-    }
-    .nav-link {
-      color: #e5e7eb;
-      text-decoration: none;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 13px;
     }
     .admin-btn {
       background: rgba(56, 189, 248, 0.14);
@@ -160,7 +151,6 @@
 <body>
   <div class="wrap">
     <div class="topbar">
-      <a class="nav-link" href="./index.html">← 등급표로</a>
       <button class="admin-btn" id="adminBtn">管 관리자</button>
     </div>
 
@@ -223,7 +213,7 @@
       query, orderBy, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const ADMIN_PIN = "no.1 s"; // 원하는 관리자 비밀번호로 바꾸세요!
+    const ADMIN_PIN = "No.1 s"; // 원하는 관리자 비밀번호로 바꾸세요!
 
     const firebaseConfig = {
       apiKey: "AIzaSyAlG7E0OOH0gRfTHG7-JrCShAG-dqoRrsA",
@@ -282,4 +272,108 @@
       }
       statusMsg.textContent = "실시간 연결됨";
     }, (err) => {
-      statusMsg.text
+      statusMsg.textContent = "연결 오류가 발생했어요. (" + err.code + ")";
+    });
+
+    const q = query(commentsRef, orderBy("createdAt", "desc"));
+    let latestComments = [];
+
+    function renderComments() {
+      commentCount.textContent = `${latestComments.length}개`;
+      if (latestComments.length === 0) {
+        commentList.innerHTML = `<div style="color:#9ca3af; font-size:13px; padding:14px 0; text-align:center;">첫 번째 답변을 달아보세요!</div>`;
+        return;
+      }
+      commentList.innerHTML = latestComments.map((c) => `
+        <div class="comment ${c.id === currentWinnerId ? "is-winner" : ""}">
+          <div class="comment-head">
+            <span class="nick">${c.id === currentWinnerId ? "👑 " : ""}${esc(c.nick)}</span>
+            ${isAdmin ? `
+              <div style="display:flex; gap:6px;">
+                <button class="btn gold small" onclick="pickWinner('${c.id}')">1등 선정</button>
+                <button class="btn sub small" onclick="removeComment('${c.id}')">삭제</button>
+              </div>
+            ` : ""}
+          </div>
+          <div class="body">${esc(c.text)}</div>
+        </div>
+      `).join("");
+    }
+
+    onSnapshot(q, (snap) => {
+      latestComments = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      renderComments();
+    });
+
+    document.getElementById("submitBtn").addEventListener("click", async () => {
+      const nick = document.getElementById("nickInput").value.trim();
+      const text = document.getElementById("commentInput").value.trim();
+      if (!nick || !text) {
+        alert("닉네임과 답변을 모두 입력해 주세요.");
+        return;
+      }
+      await addDoc(commentsRef, {
+        nick,
+        text,
+        createdAt: serverTimestamp()
+      });
+      document.getElementById("commentInput").value = "";
+    });
+
+    adminBtn.addEventListener("click", () => {
+      if (isAdmin) {
+        isAdmin = false;
+        adminBtn.classList.remove("active");
+        adminBtn.textContent = "管 관리자";
+        adminPanel.classList.remove("show");
+        renderComments();
+        return;
+      }
+      const pin = prompt("관리자 PIN 입력");
+      if (pin === ADMIN_PIN) {
+        isAdmin = true;
+        adminBtn.classList.add("active");
+        adminBtn.textContent = "管 관리자 모드";
+        adminPanel.classList.add("show");
+        renderComments();
+      } else if (pin !== null) {
+        alert("비밀번호가 틀렸어요.");
+      }
+    });
+
+    document.getElementById("saveTopicBtn").addEventListener("click", async () => {
+      const topic = document.getElementById("topicInput").value.trim();
+      if (!topic) return alert("주제를 입력해 주세요.");
+      await setDoc(stateRef, { topic }, { merge: true });
+      document.getElementById("topicInput").value = "";
+      alert("주제가 등록됐어요!");
+    });
+
+    window.pickWinner = async (id) => {
+      const target = latestComments.find(c => c.id === id);
+      if (!target) return;
+      await setDoc(stateRef, {
+        winnerId: target.id,
+        winnerNick: target.nick,
+        winnerText: target.text
+      }, { merge: true });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    document.getElementById("clearWinnerBtn").addEventListener("click", async () => {
+      await setDoc(stateRef, { winnerId: "", winnerNick: "", winnerText: "" }, { merge: true });
+    });
+
+    window.removeComment = async (id) => {
+      if (!confirm("이 댓글을 삭제할까요?")) return;
+      await deleteDoc(doc(db, "solo_comments", id));
+    };
+
+    document.getElementById("clearCommentsBtn").addEventListener("click", async () => {
+      if (!confirm("모든 댓글을 삭제할까요?")) return;
+      const snap = await getDocs(commentsRef);
+      await Promise.all(snap.docs.map(d => deleteDoc(d.ref)));
+    });
+  </script>
+</body>
+</html>
