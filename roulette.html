@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>데빌팸 | 크레딧 룰렛</title>
   <meta property="og:type" content="website" />
-<meta property="og:title" content="데빌팸 | 크레딧 룰렛" />
-<meta property="og:description" content="0.4(4,000원) = 1,000 크레딧 · 실시간 기록 룰렛" />
+  <meta property="og:title" content="데빌팸 | 크레딧 룰렛" />
+  <meta property="og:description" content="0.4(4,000원) = 1,000 크레딧 · 실시간 기록 룰렛" />
   <style>
     :root {
       --bg: #07070b;
       --card: #12121a;
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #f5f5f7;
-      --muted: #9ca3af;
+      --border: rgba(255, 255, 255, 0.16);
+      --text: #ffffff;
+      --muted: #cbd5e1;
       --accent: #e11d48;
       --gold: #fbbf24;
       --green: #22c55e;
@@ -33,27 +33,18 @@
     }
     .topbar {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
       gap: 8px;
       margin-bottom: 12px;
     }
-    .nav-link {
-      color: #e5e7eb;
-      text-decoration: none;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 13px;
-    }
     .admin-btn {
-      background: rgba(225, 29, 72, 0.16);
-      color: #fda4af;
-      border: 1px solid rgba(225, 29, 72, 0.55);
+      background: rgba(225, 29, 72, 0.24);
+      color: #ffe4e6;
+      border: 1px solid rgba(251, 113, 133, 0.75);
       border-radius: 10px;
       padding: 7px 12px;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 13px;
       cursor: pointer;
     }
@@ -62,12 +53,12 @@
       text-align: center;
       padding: 22px 16px;
       border-radius: 20px;
-      background: radial-gradient(circle at center, rgba(225, 29, 72, 0.22), transparent 75%);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: radial-gradient(circle at center, rgba(225, 29, 72, 0.24), transparent 75%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       margin-bottom: 14px;
     }
-    .hero h1 { margin: 0; font-size: clamp(24px, 5vw, 32px); letter-spacing: 1px; }
-    .hero p { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .hero h1 { margin: 0; font-size: clamp(24px, 5vw, 32px); letter-spacing: 1px; color: #fff; }
+    .hero p { margin: 8px 0 0; color: #e2e8f0; font-size: 13px; line-height: 1.55; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -76,18 +67,36 @@
       margin-bottom: 14px;
     }
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .tab-btn {
+      flex: 1;
+      background: #1d1d2b;
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: #fb7185;
+      color: #fff;
+    }
     input {
       flex: 1;
       min-width: 130px;
       background: #1b1b26;
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 14px;
       outline: none;
     }
-    input:focus { border-color: var(--accent); }
+    input::placeholder { color: #94a3b8; }
+    input:focus { border-color: #fb7185; }
     .btn {
       background: var(--accent);
       color: #fff;
@@ -98,10 +107,28 @@
       font-size: 14px;
       cursor: pointer;
     }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn.sub { background: #262635; color: #fff; border: 1px solid rgba(255, 255, 255, 0.14); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn.sub { background: #272738; color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.24); }
     .btn.gold { background: var(--gold); color: #111; }
-    .btn.small { padding: 5px 9px; font-size: 12px; }
+    .btn.small { padding: 6px 10px; font-size: 12px; font-weight: 700; }
+
+    .user-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #191926;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .credit-badge {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold);
+    }
 
     .wheel-wrap {
       position: relative;
@@ -118,15 +145,15 @@
       border-left: 14px solid transparent;
       border-right: 14px solid transparent;
       border-top: 26px solid var(--gold);
-      filter: drop-shadow(0 0 8px rgba(251,191,36,0.7));
+      filter: drop-shadow(0 0 8px rgba(251,191,36,0.75));
       z-index: 10;
     }
     canvas#wheel {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      border: 4px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 0 30px rgba(225, 29, 72, 0.28);
+      border: 4px solid rgba(255, 255, 255, 0.26);
+      box-shadow: 0 0 30px rgba(225, 29, 72, 0.3);
       transition: transform 4.5s cubic-bezier(0.12, 0.8, 0.15, 1);
     }
     .result-box {
@@ -134,17 +161,12 @@
       margin-top: 12px;
       padding: 14px;
       border-radius: 12px;
-      background: #1a1a25;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #1b1b28;
+      border: 1px solid rgba(255, 255, 255, 0.18);
       min-height: 54px;
       font-size: 16px;
       font-weight: 800;
-    }
-    .credit-badge {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--gold);
-      margin-top: 8px;
+      color: #f8fafc;
     }
     .prob-grid {
       display: grid;
@@ -153,73 +175,83 @@
       margin-top: 10px;
     }
     .prob-item {
-      background: #181822;
-      border: 1px solid var(--border);
+      background: #191926;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 10px;
-      padding: 8px 10px;
+      padding: 9px 11px;
       font-size: 13px;
+      color: #f1f5f9;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .log-item {
+    .log-item, .member-item {
       font-size: 13px;
+      color: #f1f5f9;
       padding: 9px 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+    .member-list {
+      max-height: 220px;
+      overflow-y: auto;
+      margin-top: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      background: #171722;
     }
     .tag-done {
-      color: var(--green);
+      color: #86efac;
       font-size: 11px;
       font-weight: 800;
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.6);
+      background: rgba(34, 197, 94, 0.18);
       border-radius: 999px;
       padding: 2px 8px;
     }
     .tag-wait {
-      color: var(--gold);
+      color: #fde047;
       font-size: 11px;
       font-weight: 800;
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      background: rgba(251, 191, 36, 0.18);
       border-radius: 999px;
       padding: 2px 8px;
     }
     .notice {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.55;
+      font-size: 13px;
+      color: #e2e8f0;
+      line-height: 1.65;
       margin: 0;
     }
     .admin-panel { display: none; }
     .admin-panel.show { display: block; }
-    .status { font-size: 12px; color: var(--muted); text-align: center; margin-top: 8px; }
+    .status { font-size: 12px; color: #cbd5e1; text-align: center; margin-top: 10px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="topbar">
-      <a class="nav-link" href="./index.html">← 등급표로</a>
       <button class="admin-btn" id="adminBtn">管 관리자</button>
     </div>
 
     <div class="hero">
       <h1>데빌팸 크레딧 룰렛</h1>
       <p>
-        1회 비용: <strong style="color:#fbbf24;">1,000 크레딧</strong> · 충전 기준: <strong>0.4 (4,000원) = 1,000 크레딧</strong><br />
+        1회 비용: <strong style="color:#fbbf24;">1,000 크레딧</strong> · 충전 기준: <strong style="color:#fff;">0.4 (4,000원) = 1,000 크레딧</strong><br />
         모든 결과는 실시간 기록됩니다
       </p>
     </div>
 
-    <!-- 관리자 전용: 크레딧 지급/차감 -->
+    <!-- 관리자 전용 패널 -->
     <div class="card admin-panel" id="adminPanel">
-      <div style="font-size:12px; font-weight:800; color:#fda4af; margin-bottom:8px;">관리자 전용 · 크레딧 충전/차감</div>
+      <div style="font-size:13px; font-weight:800; color:#fecdd3; margin-bottom:8px;">관리자 전용 · 크레딧 충전/차감</div>
       <div class="row" style="margin-bottom:8px;">
-        <input id="adminCode" type="text" placeholder="유저 고유코드 (예: devil123)" />
+        <input id="adminCode" type="text" placeholder="유저 고유코드 (아래 목록에서 클릭 가능)" />
         <input id="adminAmount" type="number" placeholder="크레딧 (차감은 -1000)" />
         <button class="btn" id="giveCreditBtn">반영</button>
       </div>
@@ -229,15 +261,58 @@
         <button class="btn sub small" data-preset="5000">+5,000 (2.0 / 2만원)</button>
         <button class="btn sub small" data-preset="-1000">-1,000</button>
       </div>
+
+      <div style="margin-top:14px;">
+        <div class="row" style="justify-content:space-between; margin-bottom:6px;">
+          <strong style="font-size:13px; color:#fff;">가입된 유저 코드 목록</strong>
+          <button class="btn sub small" id="refreshMembersBtn" type="button">새로고침</button>
+        </div>
+        <div class="member-list" id="memberList">
+          <div style="padding:12px; text-align:center; color:#cbd5e1; font-size:13px;">관리자 모드에서 목록을 불러옵니다.</div>
+        </div>
+      </div>
     </div>
 
-    <!-- 유저 고유코드 조회 -->
+    <!-- 유저 로그인 / 회원가입 / 내 계정 -->
     <div class="card">
-      <div class="row">
-        <input id="userCodeInput" type="text" placeholder="본인 고유코드 입력 (예: devil123)" />
-        <button class="btn sub" id="loadCreditBtn">내 크레딧 확인</button>
+      <div id="authArea">
+        <div class="tabs">
+          <button class="tab-btn active" id="tabLogin" type="button">로그인</button>
+          <button class="tab-btn" id="tabSignup" type="button">회원가입 (코드 발급)</button>
+        </div>
+
+        <div id="loginBox">
+          <div class="row">
+            <input id="loginCode" type="text" placeholder="고유코드 (예: DV-8F3A)" />
+            <input id="loginPin" type="password" maxlength="8" placeholder="비밀번호/PIN" />
+            <button class="btn sub" id="loginBtn" type="button">로그인</button>
+          </div>
+        </div>
+
+        <div id="signupBox" style="display:none;">
+          <div class="row">
+            <input id="signupNick" type="text" placeholder="데빌팸 닉네임" />
+            <input id="signupPin" type="password" maxlength="8" placeholder="비밀번호/PIN (4자리 이상)" />
+            <button class="btn" id="signupBtn" type="button">코드 발급</button>
+          </div>
+          <div style="font-size:12px; color:#cbd5e1; margin-top:8px;">
+            ※ 가입하면 나만의 고유코드(DV-XXXX)가 자동 생성됩니다. 입금 인증 시 이 코드를 관리자에게 알려주세요.
+          </div>
+        </div>
       </div>
-      <div class="credit-badge" id="creditDisplay">보유 크레딧: 조회 전</div>
+
+      <div class="user-info" id="userInfo" style="display:none;">
+        <div>
+          <div style="font-size:13px; color:#e2e8f0;">
+            <strong id="displayNick" style="color:#fff;">-</strong> · 내 코드: <strong id="displayCode" style="color:#fff;">-</strong>
+          </div>
+          <div class="credit-badge" id="creditDisplay">보유 크레딧: 0</div>
+        </div>
+        <div class="row">
+          <button class="btn sub small" id="copyCodeBtn" type="button">코드 복사</button>
+          <button class="btn sub small" id="logoutBtn" type="button">로그아웃</button>
+        </div>
+      </div>
     </div>
 
     <!-- 룰렛 -->
@@ -249,18 +324,18 @@
       <button class="btn gold" id="spinBtn" style="width:100%; padding:13px; font-size:16px;" disabled>
         🎰 룰렛 돌리기 (1,000 크레딧)
       </button>
-      <div class="result-box" id="resultBox">고유코드를 조회한 뒤 돌려주세요!</div>
+      <div class="result-box" id="resultBox">로그인 또는 회원가입 후 돌려주세요!</div>
     </div>
 
     <!-- 확률표 -->
     <div class="card">
-      <strong>당첨 확률표 (총 100%)</strong>
+      <strong style="color:#fff;">당첨 확률표 (총 100%)</strong>
       <div class="prob-grid" id="probGrid"></div>
     </div>
 
     <!-- 최근 당첨 기록 -->
     <div class="card">
-      <strong>최근 룰렛 기록</strong>
+      <strong style="color:#fff;">최근 룰렛 기록</strong>
       <div id="logList" style="margin-top:8px;"></div>
       <div class="status" id="statusMsg">실시간 연결 중...</div>
     </div>
@@ -270,7 +345,7 @@
       <p class="notice">
         · 충전된 크레딧은 현금 환불이 불가합니다.<br />
         · 당첨 상품은 운영진 확인 후 순차 지급되며, 관리자 모드에서 지급 완료 여부를 체크합니다.<br />
-        · 고유코드는 타인과 공유하지 마세요.
+        · 고유코드와 비밀번호(PIN)는 타인과 공유하지 마세요.
       </p>
     </div>
   </div>
@@ -278,20 +353,19 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
-      getFirestore, doc, setDoc, updateDoc, onSnapshot,
+      getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, onSnapshot,
       collection, addDoc, query, orderBy, limit,
       serverTimestamp, increment
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const ADMIN_PIN = "No.1 D"; // 원하는 관리자 비밀번호로 바꾸세요!
-    const SPIN_COST = 1000;   // 1회 룰렛 비용
+    const ADMIN_PIN = "1234"; // Ctrl+F 로 ADMIN_PIN 검색해서 바꾸세요!
+    const SPIN_COST = 1000;
 
-    // 꽝이 가장 높고 희귀 등급으로 갈수록 낮아지는 확률표 (총 100%)
     const ITEMS = [
-      { label: "꽝",        prob: 13.75, color: "#1f2937" },
-      { label: "꽝",        prob: 13.75, color: "#27272a" },
-      { label: "꽝",        prob: 13.75, color: "#1f2937" },
-      { label: "꽝",        prob: 13.75, color: "#27272a" },
+      { label: "꽝",        prob: 13.75, color: "#27303f" },
+      { label: "꽝",        prob: 13.75, color: "#333546" },
+      { label: "꽝",        prob: 13.75, color: "#27303f" },
+      { label: "꽝",        prob: 13.75, color: "#333546" },
       { label: "제노특보",  prob: 28.0,  color: "#0284c7" },
       { label: "제노제자",  prob: 12.0,  color: "#4f46e5" },
       { label: "제노후계자",prob: 3.5,   color: "#9333ea" },
@@ -312,15 +386,26 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const logsRef = collection(db, "roulette_logs");
+    const creditsRef = collection(db, "credits");
 
     let isAdmin = false;
     let currentCode = "";
+    let currentNick = "";
     let currentCredit = 0;
     let currentDeg = 0;
     let isSpinning = false;
     let unsubUser = null;
     let latestLogs = [];
 
+    const authArea = document.getElementById("authArea");
+    const userInfo = document.getElementById("userInfo");
+    const displayNick = document.getElementById("displayNick");
+    const displayCode = document.getElementById("displayCode");
+    const creditDisplay = document.getElementById("creditDisplay");
+    const spinBtn = document.getElementById("spinBtn");
+    const resultBox = document.getElementById("resultBox");
+
+    // 확률표
     document.getElementById("probGrid").innerHTML = [
       { label: "꽝 (×4)", prob: "55%" },
       { label: "제노특보", prob: "28%" },
@@ -330,6 +415,7 @@
       { label: "𝐃𝐯.界", prob: "0.5%" }
     ].map(p => `<div class="prob-item"><span>${p.label}</span><strong style="color:#fbbf24;">${p.prob}</strong></div>`).join("");
 
+    // 룰렛 그리기
     const canvas = document.getElementById("wheel");
     const ctx = canvas.getContext("2d");
     const num = ITEMS.length;
@@ -345,7 +431,7 @@
         ctx.moveTo(radius, radius);
         ctx.arc(radius, radius, radius, angle, angle + arc);
         ctx.fill();
-        ctx.strokeStyle = "rgba(255,255,255,0.18)";
+        ctx.strokeStyle = "rgba(255,255,255,0.28)";
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
@@ -353,7 +439,7 @@
         ctx.translate(radius, radius);
         ctx.rotate(angle + arc / 2);
         ctx.textAlign = "right";
-        ctx.fillStyle = "#fff";
+        ctx.fillStyle = "#ffffff";
         ctx.font = "bold 13px sans-serif";
         ctx.fillText(item.label, radius - 14, 5);
         ctx.restore();
@@ -379,10 +465,163 @@
         .replace(/"/g, "&quot;");
     }
 
+    function makeCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let out = "DV-";
+      for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+
+    // 탭 전환
+    const tabLogin = document.getElementById("tabLogin");
+    const tabSignup = document.getElementById("tabSignup");
+    const loginBox = document.getElementById("loginBox");
+    const signupBox = document.getElementById("signupBox");
+
+    tabLogin.addEventListener("click", () => {
+      tabLogin.classList.add("active");
+      tabSignup.classList.remove("active");
+      loginBox.style.display = "block";
+      signupBox.style.display = "none";
+    });
+    tabSignup.addEventListener("click", () => {
+      tabSignup.classList.add("active");
+      tabLogin.classList.remove("active");
+      signupBox.style.display = "block";
+      loginBox.style.display = "none";
+    });
+
+    // 유저 바인딩 (실시간 크레딧)
+    function bindUser(code) {
+      currentCode = code;
+      localStorage.setItem("dv_code", code);
+      authArea.style.display = "none";
+      userInfo.style.display = "flex";
+      displayCode.textContent = code;
+
+      if (unsubUser) unsubUser();
+      unsubUser = onSnapshot(doc(db, "credits", code), (snap) => {
+        if (!snap.exists()) {
+          logoutUser();
+          return;
+        }
+        const data = snap.data();
+        currentNick = data.nickname || code;
+        currentCredit = data.amount || 0;
+        displayNick.textContent = currentNick;
+        creditDisplay.textContent = `보유 크레딧: ${currentCredit.toLocaleString()}`;
+        spinBtn.disabled = isSpinning || currentCredit < SPIN_COST;
+        if (!isSpinning) {
+          resultBox.textContent = currentCredit >= SPIN_COST
+            ? "준비 완료! 룰렛을 돌려보세요."
+            : `크레딧이 부족합니다. (최소 ${SPIN_COST.toLocaleString()} 필요)`;
+        }
+      });
+    }
+
+    function logoutUser() {
+      if (unsubUser) unsubUser();
+      unsubUser = null;
+      currentCode = "";
+      currentNick = "";
+      currentCredit = 0;
+      localStorage.removeItem("dv_code");
+      authArea.style.display = "block";
+      userInfo.style.display = "none";
+      spinBtn.disabled = true;
+      resultBox.textContent = "로그인 또는 회원가입 후 돌려주세요!";
+    }
+
+    // 회원가입
+    document.getElementById("signupBtn").addEventListener("click", async () => {
+      const nick = document.getElementById("signupNick").value.trim();
+      const pin = document.getElementById("signupPin").value.trim();
+      if (!nick) return alert("닉네임을 입력해 주세요.");
+      if (pin.length < 4) return alert("비밀번호(PIN)는 4자리 이상 입력해 주세요.");
+
+      let code = makeCode();
+      for (let i = 0; i < 5; i++) {
+        const exists = await getDoc(doc(db, "credits", code));
+        if (!exists.exists()) break;
+        code = makeCode();
+      }
+
+      await setDoc(doc(db, "credits", code), {
+        nickname: nick,
+        pin,
+        amount: 0,
+        createdAt: serverTimestamp()
+      });
+
+      document.getElementById("signupNick").value = "";
+      document.getElementById("signupPin").value = "";
+      alert(`가입 완료!\n내 고유코드는 [ ${code} ] 입니다.\n입금 인증할 때 이 코드를 알려주세요.`);
+      bindUser(code);
+    });
+
+    // 로그인
+    document.getElementById("loginBtn").addEventListener("click", async () => {
+      const code = document.getElementById("loginCode").value.trim().toUpperCase();
+      const pin = document.getElementById("loginPin").value.trim();
+      if (!code || !pin) return alert("고유코드와 비밀번호를 입력해 주세요.");
+
+      const snap = await getDoc(doc(db, "credits", code));
+      if (!snap.exists()) return alert("존재하지 않는 고유코드입니다.");
+      const data = snap.data();
+      if (data.pin && String(data.pin) !== pin) return alert("비밀번호(PIN)가 틀렸습니다.");
+
+      document.getElementById("loginPin").value = "";
+      bindUser(code);
+    });
+
+    document.getElementById("copyCodeBtn").addEventListener("click", async () => {
+      if (!currentCode) return;
+      try {
+        await navigator.clipboard.writeText(currentCode);
+        alert(`고유코드 ${currentCode} 복사 완료!`);
+      } catch {
+        prompt("아래 코드를 복사하세요:", currentCode);
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", logoutUser);
+
+    // 관리자: 회원 목록 불러오기
+    async function loadMembers() {
+      const list = document.getElementById("memberList");
+      list.innerHTML = `<div style="padding:12px; text-align:center; color:#cbd5e1; font-size:13px;">불러오는 중...</div>`;
+      const snap = await getDocs(creditsRef);
+      if (snap.empty) {
+        list.innerHTML = `<div style="padding:12px; text-align:center; color:#cbd5e1; font-size:13px;">가입된 유저가 없습니다.</div>`;
+        return;
+      }
+      const rows = [];
+      snap.forEach(d => rows.push({ code: d.id, ...d.data() }));
+      rows.sort((a, b) => (b.amount || 0) - (a.amount || 0));
+
+      list.innerHTML = rows.map(u => `
+        <div class="member-item">
+          <div>
+            <strong>${esc(u.nickname || "-")}</strong> · <span style="color:#fde047;">${esc(u.code)}</span>
+            <span style="color:#cbd5e1; font-size:12px;"> (${Number(u.amount || 0).toLocaleString()} 크레딧)</span>
+          </div>
+          <button class="btn sub small" type="button" onclick="selectMember('${esc(u.code)}')">선택</button>
+        </div>
+      `).join("");
+    }
+
+    window.selectMember = (code) => {
+      document.getElementById("adminCode").value = code;
+      document.getElementById("adminCode").focus();
+    };
+
+    document.getElementById("refreshMembersBtn").addEventListener("click", loadMembers);
+
+    // 로그 렌더링
     function renderLogs() {
       const list = document.getElementById("logList");
       if (latestLogs.length === 0) {
-        list.innerHTML = `<div style="color:#9ca3af; font-size:13px; text-align:center; padding:10px 0;">아직 기록이 없어요.</div>`;
+        list.innerHTML = `<div style="color:#cbd5e1; font-size:13px; text-align:center; padding:10px 0;">아직 기록이 없어요.</div>`;
         return;
       }
       list.innerHTML = latestLogs.map(x => {
@@ -396,8 +635,9 @@
         return `
           <div class="log-item">
             <div>
-              <strong>${esc(x.code)}</strong> ·
-              <span style="color:${isMiss ? '#9ca3af' : '#fbbf24'}; font-weight:700;">${esc(x.result)}</span>
+              <strong>${esc(x.nickname || x.code)}</strong>
+              <span style="color:#cbd5e1; font-size:12px;">(${esc(x.code)})</span> ·
+              <span style="color:${isMiss ? '#cbd5e1' : '#fbbf24'}; font-weight:800;">${esc(x.result)}</span>
             </div>
             <div style="display:flex; gap:6px; align-items:center;">
               ${badge}
@@ -408,6 +648,7 @@
       }).join("");
     }
 
+    // 관리자 토글
     const adminBtn = document.getElementById("adminBtn");
     const adminPanel = document.getElementById("adminPanel");
     adminBtn.addEventListener("click", () => {
@@ -426,6 +667,7 @@
         adminBtn.textContent = "管 관리자 모드";
         adminPanel.classList.add("show");
         renderLogs();
+        loadMembers();
       } else if (pin !== null) {
         alert("비밀번호가 틀렸어요.");
       }
@@ -438,7 +680,7 @@
     });
 
     document.getElementById("giveCreditBtn").addEventListener("click", async () => {
-      const code = document.getElementById("adminCode").value.trim();
+      const code = document.getElementById("adminCode").value.trim().toUpperCase();
       const amount = Number(document.getElementById("adminAmount").value);
       if (!code || !amount) return alert("고유코드와 크레딧 수량을 입력해 주세요.");
       await setDoc(doc(db, "credits", code), {
@@ -447,32 +689,14 @@
       }, { merge: true });
       alert(`${code} 계정에 ${amount} 크레딧 반영 완료!`);
       document.getElementById("adminAmount").value = "";
+      loadMembers();
     });
 
     window.toggleClaim = async (id, nextState) => {
       await updateDoc(doc(db, "roulette_logs", id), { claimed: nextState });
     };
 
-    const creditDisplay = document.getElementById("creditDisplay");
-    const spinBtn = document.getElementById("spinBtn");
-    const resultBox = document.getElementById("resultBox");
-
-    document.getElementById("loadCreditBtn").addEventListener("click", () => {
-      const code = document.getElementById("userCodeInput").value.trim();
-      if (!code) return alert("고유코드를 입력해 주세요.");
-      currentCode = code;
-      if (unsubUser) unsubUser();
-
-      unsubUser = onSnapshot(doc(db, "credits", code), (snap) => {
-        currentCredit = snap.exists() ? (snap.data().amount || 0) : 0;
-        creditDisplay.textContent = `[${code}] 보유 크레딧: ${currentCredit.toLocaleString()}`;
-        spinBtn.disabled = isSpinning || currentCredit < SPIN_COST;
-        resultBox.textContent = currentCredit >= SPIN_COST
-          ? "준비 완료! 룰렛을 돌려보세요."
-          : `크레딧이 부족합니다. (최소 ${SPIN_COST.toLocaleString()} 필요)`;
-      });
-    });
-
+    // 룰렛 돌리기
     spinBtn.addEventListener("click", async () => {
       if (isSpinning || !currentCode || currentCredit < SPIN_COST) return;
       isSpinning = true;
@@ -490,11 +714,12 @@
 
       setTimeout(async () => {
         resultBox.innerHTML = winItem.label === "꽝"
-          ? `아쉽네요... <span style="color:#9ca3af;">꽝</span>입니다!`
+          ? `아쉽네요... <span style="color:#cbd5e1;">꽝</span>입니다!`
           : `🎉 축하합니다! <span style="color:#fbbf24;">${esc(winItem.label)}</span> 당첨!`;
 
         await addDoc(logsRef, {
           code: currentCode,
+          nickname: currentNick || currentCode,
           result: winItem.label,
           claimed: false,
           createdAt: serverTimestamp()
@@ -504,12 +729,19 @@
       }, 4600);
     });
 
+    // 최근 기록 실시간
     const q = query(logsRef, orderBy("createdAt", "desc"), limit(20));
     onSnapshot(q, (snap) => {
       document.getElementById("statusMsg").textContent = "실시간 연결됨";
       latestLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderLogs();
     });
+
+    // 이전 로그인 자동 복구
+    const savedCode = localStorage.getItem("dv_code");
+    if (savedCode) {
+      bindUser(savedCode);
+    }
   </script>
 </body>
 </html>
