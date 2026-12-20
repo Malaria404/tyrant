@@ -29,7 +29,47 @@
       min-height: 100vh;
       transition: background 0.3s ease;
     }
-    .wrap { max-width: 860px; margin: 0 auto; padding: 18px 14px 84px; }
+
+    /* 화면 전체 이펙트 레이어 */
+    .screen-fx {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    }
+    .screen-fx-sweep {
+      position: absolute; inset: -20%; opacity: 0;
+      background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,0.09) 50%, transparent 68%);
+      transform: translateX(-80%);
+    }
+    body.fx-sweep .screen-fx-sweep {
+      opacity: 1;
+      animation: screenSweep 6.5s ease-in-out infinite;
+    }
+    @keyframes screenSweep {
+      0%   { transform: translateX(-85%); }
+      55%  { transform: translateX(85%); }
+      100% { transform: translateX(85%); }
+    }
+    .screen-fx-particles {
+      position: absolute; inset: 0; opacity: 0;
+      background-image:
+        radial-gradient(2px 2px at 12% 20%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(2px 2px at 26% 78%, rgba(253,164,175,0.75), transparent),
+        radial-gradient(1.5px 1.5px at 42% 35%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(2px 2px at 58% 85%, rgba(196,181,253,0.75), transparent),
+        radial-gradient(1.5px 1.5px at 74% 22%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(2px 2px at 88% 64%, rgba(251,191,36,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 94% 16%, rgba(253,164,175,0.6), transparent);
+    }
+    body.fx-particles .screen-fx-particles {
+      opacity: 1;
+      animation: screenParticleFloat 9s ease-in-out infinite;
+    }
+    @keyframes screenParticleFloat {
+      0%   { transform: translateY(14px); opacity: 0.4; }
+      50%  { transform: translateY(-14px); opacity: 0.9; }
+      100% { transform: translateY(14px); opacity: 0.4; }
+    }
+
+    .wrap { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 18px 14px 84px; }
     .topbar {
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
       margin-bottom: 14px;
@@ -70,8 +110,7 @@
     }
     .hero p { margin: 8px 0 0; color: #e2e8f0; font-size: 13px; text-shadow: 0 1px 8px rgba(0,0,0,0.95); }
 
-    /* 이펙트: 글로우 펄스 */
-    .hero.fx-glow h1 {
+    body.fx-glow .hero h1 {
       animation: heroGlow 2.8s ease-in-out infinite alternate;
     }
     @keyframes heroGlow {
@@ -79,11 +118,13 @@
       to   { text-shadow: 0 0 18px rgba(251,113,133,0.9), 0 0 38px rgba(168,85,247,0.55); }
     }
 
-    /* 이펙트: 그라데이션 스윕 */
-    .hero.fx-sweep::before {
-      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-      background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.16) 50%, transparent 80%);
-      transform: translateX(-100%);
+    .hero-sweep {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+      background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.18) 50%, transparent 80%);
+      transform: translateX(-120%);
+    }
+    body.fx-sweep .hero-sweep {
+      opacity: 1;
       animation: heroSweep 4.2s ease-in-out infinite;
     }
     @keyframes heroSweep {
@@ -92,9 +133,8 @@
       100% { transform: translateX(120%); }
     }
 
-    /* 이펙트: 파티클 */
     .hero-particles {
-      position: absolute; inset: 0; z-index: 1; pointer-events: none; display: none;
+      position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
       background-image:
         radial-gradient(2px 2px at 14% 28%, rgba(255,255,255,0.75), transparent),
         radial-gradient(2px 2px at 28% 72%, rgba(253,164,175,0.8), transparent),
@@ -102,9 +142,11 @@
         radial-gradient(2px 2px at 63% 62%, rgba(196,181,253,0.8), transparent),
         radial-gradient(1.5px 1.5px at 78% 24%, rgba(255,255,255,0.7), transparent),
         radial-gradient(2px 2px at 88% 76%, rgba(251,191,36,0.75), transparent);
+    }
+    body.fx-particles .hero-particles {
+      opacity: 1;
       animation: particleFloat 7s linear infinite;
     }
-    .hero.fx-particles .hero-particles { display: block; }
     @keyframes particleFloat {
       0%   { transform: translateY(10px); opacity: 0.45; }
       50%  { transform: translateY(-10px); opacity: 0.95; }
@@ -195,12 +237,24 @@
       width: 100%; background: #1f1c2b; color: #fff; border: 1px solid var(--line);
       border-radius: 10px; padding: 9px 11px; font-size: 14px;
     }
+    .check-group { display: flex; flex-direction: column; gap: 6px; }
+    .check-item {
+      display: flex; align-items: center; gap: 8px;
+      background: #1f1c2b; border: 1px solid var(--line); border-radius: 10px;
+      padding: 8px 10px; font-size: 13px; cursor: pointer;
+    }
+    .check-item input { width: auto; margin: 0; }
     .color-row { display: flex; gap: 8px; align-items: center; }
     .color-row input[type="color"] { width: 52px; height: 38px; padding: 2px; cursor: pointer; }
     .status { font-size: 12px; color: var(--muted); text-align: center; margin-top: 12px; }
   </style>
 </head>
 <body>
+  <div class="screen-fx" aria-hidden="true">
+    <div class="screen-fx-sweep"></div>
+    <div class="screen-fx-particles"></div>
+  </div>
+
   <div class="wrap">
     <div class="topbar">
       <div class="nav-links">
@@ -212,6 +266,7 @@
     </div>
 
     <div class="hero" id="heroBox">
+      <div class="hero-sweep"></div>
       <div class="hero-particles"></div>
       <div class="eyebrow" id="heroEyebrow">DEVIL FAM TIER LIST</div>
       <h1 id="heroTitle">Devil Fam</h1>
@@ -240,13 +295,12 @@
       <div class="field"><label>설명(부제)</label><input id="hSub" placeholder="데빌팸 공식 등급표" /></div>
       <div class="field"><label>배너 배경 이미지 경로/URL (비우면 없음)</label><input id="hBg" placeholder="./1797740750676.jpg 또는 https://..." /></div>
       <div class="field">
-        <label>배너 이펙트</label>
-        <select id="hEffect">
-          <option value="none">없음</option>
-          <option value="glow">글로우 펄스 (네온 빛 호흡)</option>
-          <option value="sweep">그라데이션 스윕 (빛 지나감)</option>
-          <option value="particles">파티클 (은은한 별가루/불티)</option>
-        </select>
+        <label>이펙트 (중복 선택 가능 · 화면 전체 적용)</label>
+        <div class="check-group" id="hEffectsGroup">
+          <label class="check-item"><input type="checkbox" value="glow" /> 글로우 펄스 (제목 네온 호흡)</label>
+          <label class="check-item"><input type="checkbox" value="sweep" /> 그라데이션 스윕 (화면·배너 빛 지나감)</label>
+          <label class="check-item"><input type="checkbox" value="particles" /> 파티클 (화면·배너 별가루/불티)</label>
+        </div>
       </div>
       <div class="field">
         <label>전체 배경색 프리셋</label>
@@ -333,12 +387,14 @@
       cyan:    "linear-gradient(135deg, rgba(34,211,238,0.7), rgba(59,130,246,0.45))"
     };
 
+    const VALID_EFFECTS = ["glow", "sweep", "particles"];
+
     const DEFAULT_HERO = {
       eyebrow: "DEVIL FAM TIER LIST",
       title: "Devil Fam",
       sub: "데빌팸 공식 등급표",
       bg: "",
-      effect: "glow",
+      effects: ["glow"],
       pageBg: "#07060b"
     };
 
@@ -399,8 +455,20 @@
     const db = getFirestore(app);
     const boardRef = doc(db, "tier_board", "devil_fam_v1");
 
+    function normalizeHero(raw) {
+      const merged = { ...DEFAULT_HERO, ...(raw && typeof raw === "object" ? raw : {}) };
+      let list = [];
+      if (Array.isArray(merged.effects)) {
+        list = merged.effects;
+      } else if (typeof merged.effect === "string" && merged.effect && merged.effect !== "none") {
+        list = [merged.effect];
+      }
+      const effects = [...new Set(list.filter(fx => VALID_EFFECTS.includes(fx)))];
+      return { ...merged, effects };
+    }
+
     let tiers = structuredClone(DEFAULT_TIERS);
-    let hero = { ...DEFAULT_HERO };
+    let hero = normalizeHero(DEFAULT_HERO);
     let editTierIdx = null;
     let editSlotPos = null;
     let uploadedImg = null;
@@ -421,10 +489,9 @@
       document.getElementById("heroTitle").textContent = hero.title || "Devil Fam";
       document.getElementById("heroSub").textContent = hero.sub || "";
 
-      box.classList.remove("fx-glow", "fx-sweep", "fx-particles");
-      if (hero.effect && hero.effect !== "none") {
-        box.classList.add(`fx-${hero.effect}`);
-      }
+      VALID_EFFECTS.forEach(fx => {
+        document.body.classList.toggle(`fx-${fx}`, hero.effects.includes(fx));
+      });
 
       const bg = (hero.bg || "").trim();
       if (bg) box.style.setProperty("--hero-bg", `url("${bg.replace(/"/g, "%22")}")`);
@@ -535,7 +602,9 @@
       document.getElementById("hTitle").value = hero.title || "";
       document.getElementById("hSub").value = hero.sub || "";
       document.getElementById("hBg").value = hero.bg || "";
-      document.getElementById("hEffect").value = hero.effect || "none";
+      document.querySelectorAll('#hEffectsGroup input[type="checkbox"]').forEach(cb => {
+        cb.checked = hero.effects.includes(cb.value);
+      });
       const curColor = hero.pageBg || "#07060b";
       hPageBg.value = curColor;
       if (/^#[0-9a-fA-F]{6}$/.test(curColor)) hPageBgPicker.value = curColor;
@@ -544,14 +613,15 @@
     });
     document.getElementById("hCancel").addEventListener("click", () => heroModal.classList.remove("open"));
     document.getElementById("hSave").addEventListener("click", async () => {
-      hero = {
+      const effects = [...document.querySelectorAll('#hEffectsGroup input[type="checkbox"]:checked')].map(cb => cb.value);
+      hero = normalizeHero({
         eyebrow: document.getElementById("hEyebrow").value.trim(),
         title: document.getElementById("hTitle").value.trim() || "Devil Fam",
         sub: document.getElementById("hSub").value.trim(),
         bg: document.getElementById("hBg").value.trim(),
-        effect: document.getElementById("hEffect").value,
+        effects,
         pageBg: hPageBg.value.trim() || "#07060b"
-      };
+      });
       heroModal.classList.remove("open");
       applyHero();
       await saveBoard();
@@ -677,7 +747,7 @@
     document.getElementById("resetBtn").addEventListener("click", async () => {
       if (!confirm("원래 등급표와 배너 설정으로 복원할까요?")) return;
       tiers = structuredClone(DEFAULT_TIERS);
-      hero = { ...DEFAULT_HERO };
+      hero = normalizeHero(DEFAULT_HERO);
       render();
       await saveBoard();
     });
@@ -704,7 +774,7 @@
     }
     const cachedHero = localStorage.getItem(HERO_CACHE_KEY);
     if (cachedHero) {
-      try { hero = { ...DEFAULT_HERO, ...JSON.parse(cachedHero) }; } catch {}
+      try { hero = normalizeHero(JSON.parse(cachedHero)); } catch {}
     }
     render();
 
@@ -717,7 +787,7 @@
           localStorage.setItem(CACHE_KEY, JSON.stringify(tiers));
         }
         if (data.hero && typeof data.hero === "object") {
-          hero = { ...DEFAULT_HERO, ...data.hero };
+          hero = normalizeHero(data.hero);
           localStorage.setItem(HERO_CACHE_KEY, JSON.stringify(hero));
         }
         render();
