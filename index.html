@@ -34,22 +34,23 @@
     .screen-fx {
       position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
     }
+    .fx-layer { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+
+    /* 1. 스윕 */
     .screen-fx-sweep {
-      position: absolute; inset: -20%; opacity: 0;
+      inset: -20%;
       background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,0.09) 50%, transparent 68%);
       transform: translateX(-80%);
     }
-    body.fx-sweep .screen-fx-sweep {
-      opacity: 1;
-      animation: screenSweep 6.5s ease-in-out infinite;
-    }
+    body.fx-sweep .screen-fx-sweep { opacity: 1; animation: screenSweep 6.5s ease-in-out infinite; }
     @keyframes screenSweep {
       0%   { transform: translateX(-85%); }
       55%  { transform: translateX(85%); }
       100% { transform: translateX(85%); }
     }
+
+    /* 2. 파티클 */
     .screen-fx-particles {
-      position: absolute; inset: 0; opacity: 0;
       background-image:
         radial-gradient(2px 2px at 12% 20%, rgba(255,255,255,0.7), transparent),
         radial-gradient(2px 2px at 26% 78%, rgba(253,164,175,0.75), transparent),
@@ -59,14 +60,99 @@
         radial-gradient(2px 2px at 88% 64%, rgba(251,191,36,0.7), transparent),
         radial-gradient(1.5px 1.5px at 94% 16%, rgba(253,164,175,0.6), transparent);
     }
-    body.fx-particles .screen-fx-particles {
-      opacity: 1;
-      animation: screenParticleFloat 9s ease-in-out infinite;
-    }
+    body.fx-particles .screen-fx-particles { opacity: 1; animation: screenParticleFloat 9s ease-in-out infinite; }
     @keyframes screenParticleFloat {
       0%   { transform: translateY(14px); opacity: 0.4; }
       50%  { transform: translateY(-14px); opacity: 0.9; }
       100% { transform: translateY(14px); opacity: 0.4; }
+    }
+
+    /* 3. 번개 */
+    .screen-fx-lightning {
+      background:
+        linear-gradient(108deg, transparent 22%, rgba(186,230,253,0.28) 23.2%, rgba(255,255,255,0.85) 23.7%, transparent 25%),
+        linear-gradient(72deg, transparent 74%, rgba(125,211,252,0.22) 75.2%, rgba(255,255,255,0.7) 75.8%, transparent 77.2%),
+        radial-gradient(circle at 50% 15%, rgba(125,211,252,0.25), transparent 60%);
+      mix-blend-mode: screen;
+    }
+    body.fx-lightning .screen-fx-lightning { animation: lightningStrike 5.4s infinite; }
+    @keyframes lightningStrike {
+      0%, 88%, 100% { opacity: 0; }
+      89% { opacity: 0.85; }
+      90% { opacity: 0.1; }
+      91.5% { opacity: 1; }
+      93% { opacity: 0.2; }
+      94.5% { opacity: 0.65; }
+    }
+
+    /* 4. 불 */
+    .screen-fx-fire {
+      background:
+        radial-gradient(ellipse at 50% 112%, rgba(251,146,60,0.42), rgba(225,29,72,0.26) 42%, transparent 72%),
+        radial-gradient(circle at 20% 95%, rgba(239,68,68,0.32), transparent 45%),
+        radial-gradient(circle at 80% 95%, rgba(250,204,21,0.22), transparent 45%);
+      mix-blend-mode: screen;
+    }
+    body.fx-fire .screen-fx-fire { opacity: 1; animation: fireSurge 2.4s ease-in-out infinite alternate; }
+    @keyframes fireSurge {
+      0%   { transform: translateY(8px) scaleY(0.96); opacity: 0.62; }
+      50%  { transform: translateY(-6px) scaleY(1.06); opacity: 0.95; }
+      100% { transform: translateY(4px) scaleY(1.0); opacity: 0.72; }
+    }
+
+    /* 5. 바람 */
+    .screen-fx-wind {
+      inset: -10% -40%;
+      background:
+        repeating-linear-gradient(
+          -8deg,
+          transparent 0px,
+          transparent 46px,
+          rgba(224,242,254,0.14) 47px,
+          transparent 51px,
+          transparent 118px
+        );
+      filter: blur(0.6px);
+    }
+    body.fx-wind .screen-fx-wind { opacity: 1; animation: windGust 3.6s linear infinite; }
+    @keyframes windGust {
+      0%   { transform: translateX(-28%) translateY(0); }
+      50%  { transform: translateX(6%) translateY(-10px); }
+      100% { transform: translateX(34%) translateY(4px); }
+    }
+
+    /* 6. 어둠 공격 */
+    .screen-fx-dark {
+      background:
+        radial-gradient(circle at 50% 50%, transparent 32%, rgba(3,2,8,0.78) 88%, rgba(0,0,0,0.95) 100%),
+        radial-gradient(circle at 50% 35%, rgba(88,28,135,0.24), transparent 58%);
+    }
+    body.fx-dark .screen-fx-dark { opacity: 1; animation: darkAttack 4.8s ease-in-out infinite; }
+    @keyframes darkAttack {
+      0%, 100% { opacity: 0.68; transform: scale(1); }
+      45%      { opacity: 1; transform: scale(1.04); }
+      72%      { opacity: 0.55; transform: scale(0.98); }
+    }
+
+    /* 7. 빛 공격 */
+    .screen-fx-light {
+      background:
+        conic-gradient(
+          from 0deg at 50% 24%,
+          transparent 0deg, rgba(254,249,195,0.22) 14deg, transparent 28deg,
+          transparent 55deg, rgba(255,255,255,0.18) 68deg, transparent 84deg,
+          transparent 130deg, rgba(254,240,138,0.2) 146deg, transparent 164deg,
+          transparent 215deg, rgba(255,255,255,0.16) 232deg, transparent 250deg,
+          transparent 300deg, rgba(254,249,195,0.22) 318deg, transparent 360deg
+        ),
+        radial-gradient(circle at 50% 24%, rgba(255,255,255,0.26), transparent 58%);
+      mix-blend-mode: screen;
+    }
+    body.fx-light .screen-fx-light { animation: lightAttack 5.2s ease-in-out infinite; }
+    @keyframes lightAttack {
+      0%, 62%, 100% { opacity: 0.16; transform: rotate(0deg) scale(1); }
+      74%           { opacity: 0.95; transform: rotate(7deg) scale(1.08); }
+      84%           { opacity: 0.35; transform: rotate(12deg) scale(1.02); }
     }
 
     .wrap { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 18px 14px 84px; }
@@ -123,10 +209,7 @@
       background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.18) 50%, transparent 80%);
       transform: translateX(-120%);
     }
-    body.fx-sweep .hero-sweep {
-      opacity: 1;
-      animation: heroSweep 4.2s ease-in-out infinite;
-    }
+    body.fx-sweep .hero-sweep { opacity: 1; animation: heroSweep 4.2s ease-in-out infinite; }
     @keyframes heroSweep {
       0%   { transform: translateX(-120%); }
       55%  { transform: translateX(120%); }
@@ -143,10 +226,7 @@
         radial-gradient(1.5px 1.5px at 78% 24%, rgba(255,255,255,0.7), transparent),
         radial-gradient(2px 2px at 88% 76%, rgba(251,191,36,0.75), transparent);
     }
-    body.fx-particles .hero-particles {
-      opacity: 1;
-      animation: particleFloat 7s linear infinite;
-    }
+    body.fx-particles .hero-particles { opacity: 1; animation: particleFloat 7s linear infinite; }
     @keyframes particleFloat {
       0%   { transform: translateY(10px); opacity: 0.45; }
       50%  { transform: translateY(-10px); opacity: 0.95; }
@@ -228,7 +308,7 @@
     .modal-bg.open { display: grid; }
     .modal {
       width: 100%; max-width: 460px; background: #14121d; border: 1px solid var(--line);
-      border-radius: 18px; padding: 18px;
+      border-radius: 18px; padding: 18px; max-height: 90vh; overflow-y: auto;
     }
     .modal h3 { margin: 0 0 12px; font-size: 16px; }
     .field { margin-bottom: 10px; }
@@ -237,11 +317,11 @@
       width: 100%; background: #1f1c2b; color: #fff; border: 1px solid var(--line);
       border-radius: 10px; padding: 9px 11px; font-size: 14px;
     }
-    .check-group { display: flex; flex-direction: column; gap: 6px; }
+    .check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
     .check-item {
-      display: flex; align-items: center; gap: 8px;
+      display: flex; align-items: center; gap: 7px;
       background: #1f1c2b; border: 1px solid var(--line); border-radius: 10px;
-      padding: 8px 10px; font-size: 13px; cursor: pointer;
+      padding: 8px 10px; font-size: 12px; cursor: pointer;
     }
     .check-item input { width: auto; margin: 0; }
     .color-row { display: flex; gap: 8px; align-items: center; }
@@ -251,8 +331,13 @@
 </head>
 <body>
   <div class="screen-fx" aria-hidden="true">
-    <div class="screen-fx-sweep"></div>
-    <div class="screen-fx-particles"></div>
+    <div class="fx-layer screen-fx-sweep"></div>
+    <div class="fx-layer screen-fx-particles"></div>
+    <div class="fx-layer screen-fx-lightning"></div>
+    <div class="fx-layer screen-fx-fire"></div>
+    <div class="fx-layer screen-fx-wind"></div>
+    <div class="fx-layer screen-fx-dark"></div>
+    <div class="fx-layer screen-fx-light"></div>
   </div>
 
   <div class="wrap">
@@ -295,11 +380,16 @@
       <div class="field"><label>설명(부제)</label><input id="hSub" placeholder="데빌팸 공식 등급표" /></div>
       <div class="field"><label>배너 배경 이미지 경로/URL (비우면 없음)</label><input id="hBg" placeholder="./1797740750676.jpg 또는 https://..." /></div>
       <div class="field">
-        <label>이펙트 (중복 선택 가능 · 화면 전체 적용)</label>
-        <div class="check-group" id="hEffectsGroup">
-          <label class="check-item"><input type="checkbox" value="glow" /> 글로우 펄스 (제목 네온 호흡)</label>
-          <label class="check-item"><input type="checkbox" value="sweep" /> 그라데이션 스윕 (화면·배너 빛 지나감)</label>
-          <label class="check-item"><input type="checkbox" value="particles" /> 파티클 (화면·배너 별가루/불티)</label>
+        <label>화면 전체 이펙트 (중복 선택 가능)</label>
+        <div class="check-grid" id="hEffectsGroup">
+          <label class="check-item"><input type="checkbox" value="glow" /> 글로우 펄스</label>
+          <label class="check-item"><input type="checkbox" value="sweep" /> 그라데이션 스윕</label>
+          <label class="check-item"><input type="checkbox" value="particles" /> 파티클</label>
+          <label class="check-item"><input type="checkbox" value="lightning" /> ⚡ 번개</label>
+          <label class="check-item"><input type="checkbox" value="fire" /> 🔥 불</label>
+          <label class="check-item"><input type="checkbox" value="wind" /> 🌪 바람</label>
+          <label class="check-item"><input type="checkbox" value="dark" /> 🌑 어둠 공격</label>
+          <label class="check-item"><input type="checkbox" value="light" /> ✦ 빛 공격</label>
         </div>
       </div>
       <div class="field">
@@ -387,7 +477,7 @@
       cyan:    "linear-gradient(135deg, rgba(34,211,238,0.7), rgba(59,130,246,0.45))"
     };
 
-    const VALID_EFFECTS = ["glow", "sweep", "particles"];
+    const VALID_EFFECTS = ["glow", "sweep", "particles", "lightning", "fire", "wind", "dark", "light"];
 
     const DEFAULT_HERO = {
       eyebrow: "DEVIL FAM TIER LIST",
