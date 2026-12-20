@@ -10,6 +10,8 @@
   <style>
     :root {
       --bg: #07060b;
+      --bg-glow-1: rgba(225, 29, 72, 0.22);
+      --bg-glow-2: rgba(139, 92, 246, 0.12);
       --card: #121019;
       --line: rgba(255, 255, 255, 0.14);
       --text: #f8fafc;
@@ -19,12 +21,13 @@
     body {
       margin: 0;
       background:
-        radial-gradient(circle at 50% -8%, rgba(225, 29, 72, 0.22), transparent 45%),
-        radial-gradient(circle at 15% 25%, rgba(139, 92, 246, 0.12), transparent 38%),
+        radial-gradient(circle at 50% -8%, var(--bg-glow-1), transparent 45%),
+        radial-gradient(circle at 15% 25%, var(--bg-glow-2), transparent 38%),
         var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       min-height: 100vh;
+      transition: background 0.3s ease;
     }
     .wrap { max-width: 860px; margin: 0 auto; padding: 18px 14px 84px; }
     .topbar {
@@ -48,17 +51,65 @@
     .btn.warn { background: rgba(239,68,68,0.2); border-color: rgba(248,113,113,0.7); color: #fecaca; }
     .btn.sm { padding: 5px 9px; font-size: 11px; border-radius: 7px; }
 
+    /* 히어로 배너 + 이펙트 */
     .hero {
-      text-align: center; padding: 26px 16px; border-radius: 22px; margin-bottom: 20px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+      position: relative; overflow: hidden;
+      text-align: center; padding: 36px 18px; border-radius: 22px; margin-bottom: 20px;
+      background:
+        linear-gradient(180deg, rgba(10,9,16,0.36), rgba(10,9,16,0.86)),
+        var(--hero-bg, none) center/cover no-repeat,
+        linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
       border: 1px solid var(--line);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
     }
-    .eyebrow { font-size: 11px; letter-spacing: 3px; color: #fda4af; margin-bottom: 6px; }
+    .hero > * { position: relative; z-index: 2; }
+    .eyebrow { font-size: 11px; letter-spacing: 3px; color: #fda4af; margin-bottom: 6px; text-shadow: 0 1px 8px rgba(0,0,0,0.9); }
     .hero h1 {
-      margin: 0; font-size: clamp(28px, 6vw, 38px); font-style: italic; font-weight: 900;
-      letter-spacing: 0.5px;
+      margin: 0; font-size: clamp(28px, 6vw, 40px); font-style: italic; font-weight: 900;
+      letter-spacing: 0.6px; text-shadow: 0 2px 14px rgba(0,0,0,0.9);
     }
-    .hero p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .hero p { margin: 8px 0 0; color: #e2e8f0; font-size: 13px; text-shadow: 0 1px 8px rgba(0,0,0,0.95); }
+
+    /* 이펙트: 글로우 펄스 */
+    .hero.fx-glow h1 {
+      animation: heroGlow 2.8s ease-in-out infinite alternate;
+    }
+    @keyframes heroGlow {
+      from { text-shadow: 0 0 10px rgba(251,113,133,0.45), 0 0 24px rgba(225,29,72,0.25); }
+      to   { text-shadow: 0 0 18px rgba(251,113,133,0.9), 0 0 38px rgba(168,85,247,0.55); }
+    }
+
+    /* 이펙트: 그라데이션 스윕 */
+    .hero.fx-sweep::before {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.16) 50%, transparent 80%);
+      transform: translateX(-100%);
+      animation: heroSweep 4.2s ease-in-out infinite;
+    }
+    @keyframes heroSweep {
+      0%   { transform: translateX(-120%); }
+      55%  { transform: translateX(120%); }
+      100% { transform: translateX(120%); }
+    }
+
+    /* 이펙트: 파티클 */
+    .hero-particles {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none; display: none;
+      background-image:
+        radial-gradient(2px 2px at 14% 28%, rgba(255,255,255,0.75), transparent),
+        radial-gradient(2px 2px at 28% 72%, rgba(253,164,175,0.8), transparent),
+        radial-gradient(1.5px 1.5px at 44% 18%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(2px 2px at 63% 62%, rgba(196,181,253,0.8), transparent),
+        radial-gradient(1.5px 1.5px at 78% 24%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(2px 2px at 88% 76%, rgba(251,191,36,0.75), transparent);
+      animation: particleFloat 7s linear infinite;
+    }
+    .hero.fx-particles .hero-particles { display: block; }
+    @keyframes particleFloat {
+      0%   { transform: translateY(10px); opacity: 0.45; }
+      50%  { transform: translateY(-10px); opacity: 0.95; }
+      100% { transform: translateY(10px); opacity: 0.45; }
+    }
 
     .admin-bar {
       display: none; gap: 8px; flex-wrap: wrap; align-items: center;
@@ -130,11 +181,11 @@
 
     .modal-bg {
       position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none;
-      place-items: center; padding: 16px; z-index: 60;
+      place-items: center; padding: 16px; z-index: 60; overflow-y: auto;
     }
     .modal-bg.open { display: grid; }
     .modal {
-      width: 100%; max-width: 450px; background: #14121d; border: 1px solid var(--line);
+      width: 100%; max-width: 460px; background: #14121d; border: 1px solid var(--line);
       border-radius: 18px; padding: 18px;
     }
     .modal h3 { margin: 0 0 12px; font-size: 16px; }
@@ -144,6 +195,8 @@
       width: 100%; background: #1f1c2b; color: #fff; border: 1px solid var(--line);
       border-radius: 10px; padding: 9px 11px; font-size: 14px;
     }
+    .color-row { display: flex; gap: 8px; align-items: center; }
+    .color-row input[type="color"] { width: 52px; height: 38px; padding: 2px; cursor: pointer; }
     .status { font-size: 12px; color: var(--muted); text-align: center; margin-top: 12px; }
   </style>
 </head>
@@ -158,14 +211,16 @@
       <button class="btn" id="adminToggleBtn" type="button">管 관리자</button>
     </div>
 
-    <div class="hero">
-      <div class="eyebrow">DEVIL FAM TIER LIST</div>
-      <h1>Devil Fam</h1>
-      <p>데빌팸 공식 등급표</p>
+    <div class="hero" id="heroBox">
+      <div class="hero-particles"></div>
+      <div class="eyebrow" id="heroEyebrow">DEVIL FAM TIER LIST</div>
+      <h1 id="heroTitle">Devil Fam</h1>
+      <p id="heroSub">데빌팸 공식 등급표</p>
     </div>
 
     <div class="admin-bar" id="adminBar">
       <strong style="font-size:12px; color:#fda4af;">관리자 유지 중</strong>
+      <button class="btn ghost sm" id="heroSettingsBtn" type="button">배너·배경 설정</button>
       <button class="btn sm" id="addTierBtn" type="button">+ 등급 추가</button>
       <button class="btn sm" id="saveAllBtn" type="button" style="background:#059669; border-color:#34d399; color:#ecfdf5;">전체 저장</button>
       <button class="btn ghost sm" id="resetBtn" type="button">기본 등급표 복원</button>
@@ -174,6 +229,48 @@
 
     <div id="board"></div>
     <div class="status" id="statusMsg">불러오는 중...</div>
+  </div>
+
+  <!-- 배너·전체 배경 설정 모달 -->
+  <div class="modal-bg" id="heroModal">
+    <div class="modal">
+      <h3>배너 · 이펙트 · 전체 배경 설정</h3>
+      <div class="field"><label>상단 작은 문구</label><input id="hEyebrow" placeholder="DEVIL FAM TIER LIST" /></div>
+      <div class="field"><label>메인 제목</label><input id="hTitle" placeholder="Devil Fam" /></div>
+      <div class="field"><label>설명(부제)</label><input id="hSub" placeholder="데빌팸 공식 등급표" /></div>
+      <div class="field"><label>배너 배경 이미지 경로/URL (비우면 없음)</label><input id="hBg" placeholder="./1797740750676.jpg 또는 https://..." /></div>
+      <div class="field">
+        <label>배너 이펙트</label>
+        <select id="hEffect">
+          <option value="none">없음</option>
+          <option value="glow">글로우 펄스 (네온 빛 호흡)</option>
+          <option value="sweep">그라데이션 스윕 (빛 지나감)</option>
+          <option value="particles">파티클 (은은한 별가루/불티)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>전체 배경색 프리셋</label>
+        <select id="hBgPreset">
+          <option value="custom">직접 선택</option>
+          <option value="#07060b">기본 다크 (#07060b)</option>
+          <option value="#14070d">딥 크림슨 (#14070d)</option>
+          <option value="#0c0717">미드나잇 퍼플 (#0c0717)</option>
+          <option value="#05080f">다크 네이비 (#05080f)</option>
+          <option value="#040405">옵시디언 블랙 (#040405)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>전체 배경색 직접 선택</label>
+        <div class="color-row">
+          <input id="hPageBgPicker" type="color" value="#07060b" />
+          <input id="hPageBg" placeholder="#07060b" />
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
+        <button class="btn ghost sm" id="hCancel" type="button">취소</button>
+        <button class="btn sm" id="hSave" type="button">적용·저장</button>
+      </div>
+    </div>
   </div>
 
   <!-- 등급/이미지 모달 -->
@@ -192,7 +289,7 @@
           <option value="cyan">사이언/블루</option>
         </select>
       </div>
-      <div class="field"><label>배경 이미지 URL</label><input id="tImg" placeholder="https://..." /></div>
+      <div class="field"><label>배경 이미지 URL / 상대경로</label><input id="tImg" placeholder="./1797740750676.jpg 또는 https://..." /></div>
       <div class="field">
         <label>또는 사진 파일 업로드 (고화질 압축)</label>
         <input id="tFile" type="file" accept="image/*" />
@@ -227,12 +324,22 @@
     const ADMIN_PIN = "No.1 D";
     const ADMIN_KEY = "dv_index_admin_v1";
     const CACHE_KEY = "dv_index_board_v1";
+    const HERO_CACHE_KEY = "dv_index_hero_v1";
 
     const THEMES = {
       gold:    "linear-gradient(135deg, rgba(251,191,36,0.65), rgba(225,29,72,0.45))",
       violet:  "linear-gradient(135deg, rgba(168,85,247,0.7), rgba(59,130,246,0.45))",
       crimson: "linear-gradient(135deg, rgba(244,63,94,0.7), rgba(124,58,237,0.45))",
       cyan:    "linear-gradient(135deg, rgba(34,211,238,0.7), rgba(59,130,246,0.45))"
+    };
+
+    const DEFAULT_HERO = {
+      eyebrow: "DEVIL FAM TIER LIST",
+      title: "Devil Fam",
+      sub: "데빌팸 공식 등급표",
+      bg: "",
+      effect: "glow",
+      pageBg: "#07060b"
     };
 
     const DEFAULT_TIERS = [
@@ -293,6 +400,7 @@
     const boardRef = doc(db, "tier_board", "devil_fam_v1");
 
     let tiers = structuredClone(DEFAULT_TIERS);
+    let hero = { ...DEFAULT_HERO };
     let editTierIdx = null;
     let editSlotPos = null;
     let uploadedImg = null;
@@ -307,10 +415,29 @@
       btn.textContent = active ? "管 관리자 모드" : "管 관리자";
     }
 
+    function applyHero() {
+      const box = document.getElementById("heroBox");
+      document.getElementById("heroEyebrow").textContent = hero.eyebrow || "";
+      document.getElementById("heroTitle").textContent = hero.title || "Devil Fam";
+      document.getElementById("heroSub").textContent = hero.sub || "";
+
+      box.classList.remove("fx-glow", "fx-sweep", "fx-particles");
+      if (hero.effect && hero.effect !== "none") {
+        box.classList.add(`fx-${hero.effect}`);
+      }
+
+      const bg = (hero.bg || "").trim();
+      if (bg) box.style.setProperty("--hero-bg", `url("${bg.replace(/"/g, "%22")}")`);
+      else box.style.removeProperty("--hero-bg");
+
+      document.documentElement.style.setProperty("--bg", hero.pageBg || "#07060b");
+    }
+
     async function saveBoard() {
       localStorage.setItem(CACHE_KEY, JSON.stringify(tiers));
+      localStorage.setItem(HERO_CACHE_KEY, JSON.stringify(hero));
       try {
-        await setDoc(boardRef, { tiers, updatedAt: Date.now() }, { merge: true });
+        await setDoc(boardRef, { tiers, hero, updatedAt: Date.now() }, { merge: true });
         document.getElementById("statusMsg").textContent = "Firestore 저장 완료";
       } catch {
         document.getElementById("statusMsg").textContent = "로컬 저장됨";
@@ -318,6 +445,7 @@
     }
 
     function render() {
+      applyHero();
       const board = document.getElementById("board");
       board.innerHTML = tiers.map((t, ti) => {
         const slotText = (s) => [s.state, [s.icon, s.name, s.skill].filter(Boolean).join(" ")].filter(Boolean).join(" | ");
@@ -380,6 +508,56 @@
       });
     }
 
+    // 배너·배경 모달
+    const heroModal = document.getElementById("heroModal");
+    const hBgPreset = document.getElementById("hBgPreset");
+    const hPageBgPicker = document.getElementById("hPageBgPicker");
+    const hPageBg = document.getElementById("hPageBg");
+
+    hBgPreset.addEventListener("change", () => {
+      if (hBgPreset.value !== "custom") {
+        hPageBg.value = hBgPreset.value;
+        hPageBgPicker.value = hBgPreset.value;
+      }
+    });
+    hPageBgPicker.addEventListener("input", () => {
+      hPageBg.value = hPageBgPicker.value;
+      hBgPreset.value = "custom";
+    });
+    hPageBg.addEventListener("input", () => {
+      if (/^#[0-9a-fA-F]{6}$/.test(hPageBg.value.trim())) {
+        hPageBgPicker.value = hPageBg.value.trim();
+      }
+    });
+
+    document.getElementById("heroSettingsBtn").addEventListener("click", () => {
+      document.getElementById("hEyebrow").value = hero.eyebrow || "";
+      document.getElementById("hTitle").value = hero.title || "";
+      document.getElementById("hSub").value = hero.sub || "";
+      document.getElementById("hBg").value = hero.bg || "";
+      document.getElementById("hEffect").value = hero.effect || "none";
+      const curColor = hero.pageBg || "#07060b";
+      hPageBg.value = curColor;
+      if (/^#[0-9a-fA-F]{6}$/.test(curColor)) hPageBgPicker.value = curColor;
+      hBgPreset.value = [...hBgPreset.options].some(o => o.value === curColor) ? curColor : "custom";
+      heroModal.classList.add("open");
+    });
+    document.getElementById("hCancel").addEventListener("click", () => heroModal.classList.remove("open"));
+    document.getElementById("hSave").addEventListener("click", async () => {
+      hero = {
+        eyebrow: document.getElementById("hEyebrow").value.trim(),
+        title: document.getElementById("hTitle").value.trim() || "Devil Fam",
+        sub: document.getElementById("hSub").value.trim(),
+        bg: document.getElementById("hBg").value.trim(),
+        effect: document.getElementById("hEffect").value,
+        pageBg: hPageBg.value.trim() || "#07060b"
+      };
+      heroModal.classList.remove("open");
+      applyHero();
+      await saveBoard();
+    });
+
+    // 등급 모달
     const tierModal = document.getElementById("tierModal");
     function openTierModal(ti) {
       editTierIdx = ti;
@@ -425,6 +603,7 @@
       await saveBoard();
     });
 
+    // 슬롯 모달
     const slotModal = document.getElementById("slotModal");
     function openSlotModal(ti, si = null) {
       editSlotPos = { ti, si };
@@ -482,8 +661,9 @@
       btn.disabled = true;
       btn.textContent = "저장 중...";
       localStorage.setItem(CACHE_KEY, JSON.stringify(tiers));
+      localStorage.setItem(HERO_CACHE_KEY, JSON.stringify(hero));
       try {
-        await setDoc(boardRef, { tiers, updatedAt: Date.now() }, { merge: false });
+        await setDoc(boardRef, { tiers, hero, updatedAt: Date.now() }, { merge: false });
         document.getElementById("statusMsg").textContent = "전체 저장 완료 (Firestore 동기화)";
         alert("전체 저장 완료됐어!");
       } catch (err) {
@@ -495,8 +675,9 @@
       }
     });
     document.getElementById("resetBtn").addEventListener("click", async () => {
-      if (!confirm("원래 등급표로 복원할까요?")) return;
+      if (!confirm("원래 등급표와 배너 설정으로 복원할까요?")) return;
       tiers = structuredClone(DEFAULT_TIERS);
+      hero = { ...DEFAULT_HERO };
       render();
       await saveBoard();
     });
@@ -517,17 +698,28 @@
     });
 
     applyAdminUI(localStorage.getItem(ADMIN_KEY) === "1");
-    const cached = localStorage.getItem(CACHE_KEY);
-    if (cached) {
-      try { tiers = JSON.parse(cached); } catch {}
+    const cachedTiers = localStorage.getItem(CACHE_KEY);
+    if (cachedTiers) {
+      try { tiers = JSON.parse(cachedTiers); } catch {}
+    }
+    const cachedHero = localStorage.getItem(HERO_CACHE_KEY);
+    if (cachedHero) {
+      try { hero = { ...DEFAULT_HERO, ...JSON.parse(cachedHero) }; } catch {}
     }
     render();
 
     try {
       const snap = await getDoc(boardRef);
-      if (snap.exists() && Array.isArray(snap.data().tiers)) {
-        tiers = snap.data().tiers;
-        localStorage.setItem(CACHE_KEY, JSON.stringify(tiers));
+      if (snap.exists()) {
+        const data = snap.data();
+        if (Array.isArray(data.tiers)) {
+          tiers = data.tiers;
+          localStorage.setItem(CACHE_KEY, JSON.stringify(tiers));
+        }
+        if (data.hero && typeof data.hero === "object") {
+          hero = { ...DEFAULT_HERO, ...data.hero };
+          localStorage.setItem(HERO_CACHE_KEY, JSON.stringify(hero));
+        }
         render();
       }
       document.getElementById("statusMsg").textContent = "실시간 동기화됨";
