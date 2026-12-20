@@ -26,7 +26,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       min-height: 100vh;
     }
-    .wrap { max-width: 820px; margin: 0 auto; padding: 16px 14px 80px; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 18px 14px 84px; }
     .topbar {
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
       margin-bottom: 14px;
@@ -46,10 +46,10 @@
     .btn.active { background: #e11d48; color: #fff; }
     .btn.ghost { background: rgba(255,255,255,0.07); border-color: var(--line); color: #f1f5f9; }
     .btn.warn { background: rgba(239,68,68,0.2); border-color: rgba(248,113,113,0.7); color: #fecaca; }
-    .btn.sm { padding: 4px 8px; font-size: 11px; border-radius: 7px; }
+    .btn.sm { padding: 5px 9px; font-size: 11px; border-radius: 7px; }
 
     .hero {
-      text-align: center; padding: 26px 16px; border-radius: 22px; margin-bottom: 18px;
+      text-align: center; padding: 26px 16px; border-radius: 22px; margin-bottom: 20px;
       background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
       border: 1px solid var(--line);
     }
@@ -63,50 +63,69 @@
     .admin-bar {
       display: none; gap: 8px; flex-wrap: wrap; align-items: center;
       background: #15121e; border: 1px solid rgba(251,113,133,0.6);
-      border-radius: 16px; padding: 12px 14px; margin-bottom: 18px;
+      border-radius: 16px; padding: 12px 14px; margin-bottom: 20px;
     }
     .admin-bar.show { display: flex; }
 
     .tier-frame {
-      border-radius: 22px; padding: 1.5px; margin-bottom: 16px;
-      background: var(--border-grad, linear-gradient(135deg, rgba(251,191,36,0.55), rgba(225,29,72,0.45)));
+      border-radius: 26px; padding: 2px; margin-bottom: 22px;
+      background: var(--border-grad, linear-gradient(135deg, rgba(251,191,36,0.65), rgba(225,29,72,0.5)));
+      box-shadow: 0 16px 40px rgba(0,0,0,0.5);
     }
     .tier-card {
-      position: relative; border-radius: 20.5px; overflow: hidden;
-      background: var(--card);
+      position: relative; border-radius: 24px; overflow: hidden;
+      background: var(--card); min-height: 270px;
+      display: flex; flex-direction: column;
     }
     .tier-bg {
-      position: absolute; inset: 0; background-size: cover; background-position: center 20%;
-      opacity: 0.36;
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center 20%;
+      opacity: 0.95;
+      image-rendering: -webkit-optimize-contrast;
     }
     .tier-scrim {
-      position: relative; z-index: 1; padding: 18px;
-      background: linear-gradient(180deg, rgba(12,10,18,0.35) 0%, rgba(12,10,18,0.88) 55%, rgba(12,10,18,0.98) 100%);
+      position: relative; z-index: 1; padding: 24px 20px 20px;
+      min-height: 270px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      background: linear-gradient(
+        180deg,
+        rgba(10,9,16,0.04) 0%,
+        rgba(10,9,16,0.18) 38%,
+        rgba(10,9,16,0.84) 74%,
+        rgba(10,9,16,0.97) 100%
+      );
     }
     .tier-head {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
-      margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      margin-bottom: 14px;
     }
-    .tier-title { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: 0.3px; }
-    .tier-sub { margin-top: 3px; font-size: 12px; color: #cbd5e1; }
+    .tier-title {
+      margin: 0; font-size: 24px; font-weight: 900; letter-spacing: 0.4px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.9);
+    }
+    .tier-sub {
+      margin-top: 4px; font-size: 13px; color: #e2e8f0;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.95);
+    }
     .slot-badge {
-      font-size: 11px; font-weight: 800; color: #e2e8f0;
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 999px; padding: 4px 10px; white-space: nowrap;
+      font-size: 12px; font-weight: 800; color: #f8fafc;
+      background: rgba(12,11,18,0.82); border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px; padding: 5px 12px; white-space: nowrap;
+      backdrop-filter: blur(6px);
     }
 
-    .slot-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .slot-list { display: flex; flex-wrap: wrap; gap: 10px; }
     .slot-chip {
-      display: inline-flex; flex-direction: column; gap: 5px;
-      background: rgba(24, 21, 34, 0.86); backdrop-filter: blur(8px);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      border-radius: 12px; padding: 8px 12px; font-size: 13px; color: #f8fafc;
+      display: inline-flex; flex-direction: column; gap: 6px;
+      background: rgba(19, 17, 29, 0.86); backdrop-filter: blur(10px);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      border-radius: 14px; padding: 11px 15px; font-size: 14px; font-weight: 600; color: #f8fafc;
     }
     .slot-chip-main { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .slot-tools { display: none; gap: 4px; }
     body.is-admin .slot-tools { display: flex; }
 
-    .admin-tools { display: none; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+    .admin-tools { display: none; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
     body.is-admin .admin-tools { display: flex; }
 
     .modal-bg {
@@ -174,7 +193,7 @@
       </div>
       <div class="field"><label>배경 이미지 URL</label><input id="tImg" placeholder="https://..." /></div>
       <div class="field">
-        <label>또는 사진 파일 업로드 (자동 압축)</label>
+        <label>또는 사진 파일 업로드 (고화질 압축)</label>
         <input id="tFile" type="file" accept="image/*" />
       </div>
       <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
@@ -342,12 +361,15 @@
         r.onload = () => {
           const img = new Image();
           img.onload = () => {
-            const scale = Math.min(1, 900 / img.width);
+            const scale = Math.min(1, 1400 / img.width);
             const c = document.createElement("canvas");
             c.width = Math.round(img.width * scale);
             c.height = Math.round(img.height * scale);
-            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-            resolve(c.toDataURL("image/jpeg", 0.78));
+            const ctx = c.getContext("2d");
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL("image/jpeg", 0.9));
           };
           img.onerror = reject;
           img.src = r.result;
@@ -376,7 +398,7 @@
       const f = e.target.files?.[0];
       if (!f) return;
       uploadedImg = await compressFile(f);
-      document.getElementById("tImg").value = "(압축 사진 준비됨)";
+      document.getElementById("tImg").value = "(고화질 사진 준비됨)";
     });
     document.getElementById("tClearImg").addEventListener("click", () => {
       uploadedImg = "";
@@ -387,7 +409,7 @@
       const rawImg = document.getElementById("tImg").value.trim();
       const nextBg = uploadedImg !== null
         ? uploadedImg
-        : (rawImg === "(업로드된 사진)" ? tiers[editTierIdx].bg : rawImg);
+        : (rawImg === "(고화질 사진 준비됨)" || rawImg === "(업로드된 사진)" ? tiers[editTierIdx].bg : rawImg);
       const data = {
         name: document.getElementById("tName").value.trim() || "등급",
         sub: document.getElementById("tSub").value.trim(),
