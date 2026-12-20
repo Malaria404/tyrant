@@ -167,6 +167,7 @@
     <div class="admin-bar" id="adminBar">
       <strong style="font-size:12px; color:#fda4af;">관리자 유지 중</strong>
       <button class="btn sm" id="addTierBtn" type="button">+ 등급 추가</button>
+      <button class="btn sm" id="saveAllBtn" type="button" style="background:#059669; border-color:#34d399; color:#ecfdf5;">전체 저장</button>
       <button class="btn ghost sm" id="resetBtn" type="button">기본 등급표 복원</button>
       <button class="btn warn sm" id="logoutBtn" type="button">로그아웃</button>
     </div>
@@ -476,6 +477,23 @@
     });
 
     document.getElementById("addTierBtn").addEventListener("click", () => openTierModal(null));
+    document.getElementById("saveAllBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("saveAllBtn");
+      btn.disabled = true;
+      btn.textContent = "저장 중...";
+      localStorage.setItem(CACHE_KEY, JSON.stringify(tiers));
+      try {
+        await setDoc(boardRef, { tiers, updatedAt: Date.now() }, { merge: false });
+        document.getElementById("statusMsg").textContent = "전체 저장 완료 (Firestore 동기화)";
+        alert("전체 저장 완료됐어!");
+      } catch (err) {
+        document.getElementById("statusMsg").textContent = "로컬만 저장됨 (이미지 용량 또는 권한 확인)";
+        alert("Firestore 저장 실패! (고화질 이미지 용량이 1MB를 넘었을 수 있어. 이미지 URL로 넣어봐!)");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "전체 저장";
+      }
+    });
     document.getElementById("resetBtn").addEventListener("click", async () => {
       if (!confirm("원래 등급표로 복원할까요?")) return;
       tiers = structuredClone(DEFAULT_TIERS);
